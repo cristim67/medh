@@ -17,6 +17,7 @@ emdat = [c for c in df.columns if c.startswith("emdat")]
 assert emdat, "nu găsesc coloanele EM-DAT"
 df[emdat] = pd.NA
 df.to_csv(DST / "aligned.csv", index=False)
-for f in ("text_features.csv", "text_bge_m3.npy"):
-    shutil.copy(SRC / f, DST / f)
+for f in ("text_features.csv", "text_bge_m3.npy", "ems_thumbnails.json"):  # ultimul: scris de pasul 13
+    if (SRC / f).exists():
+        shutil.copy(SRC / f, DST / f)
 print("scris", DST, "· coloane EM-DAT golite:", emdat)

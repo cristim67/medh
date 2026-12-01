@@ -2,7 +2,7 @@
 
 Un punct = un eveniment EMS. Filtre: perioadă (ani), obiect (tip, țară, căutare), sursă (spațiul PCA: toate /
 imagine / meteo / text), grup (k-means c = 2 sau 3, anomalii top 5%). Click pe punct → evenimentul real
-(text, valori, link către pagina Copernicus EMS). Pe axe: componente PCA, cu ce crește spre fiecare capăt (trăsături și cuvinte), sau mărimi măsurate, în
+(harta făcută de EMS, locul pe hartă, textul raportului, valori, link către pagina Copernicus EMS). Pe axe: componente PCA, cu ce crește spre fiecare capăt (trăsături și cuvinte), sau mărimi măsurate, în
 unitățile lor. Grafice pregătite pentru tipul evenimentului, vreme, hectare vs. oameni și anomalii.
 
 Valorile EM-DAT nu intră în pagină (licența nu permite redistribuirea).
@@ -12,6 +12,7 @@ Rulare: uv run python pipeline/13_explorer.py   (după 11)
 """
 import importlib
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -19,7 +20,7 @@ from shapely import wkt
 from sklearn.decomposition import PCA
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from config import REPORTS, ROOT
+from config import INTERIM, RAW, REPORTS, ROOT
 
 m08 = importlib.import_module("08_explore")
 m11 = importlib.import_module("11_structures")
@@ -84,6 +85,32 @@ def people_hectares():
     return out if all(j < N_AX for j, _ in out) else None
 
 
+def thumbnails():
+    """Miniaturile hărților produse de EMS (delimitare / evaluare), din paginile activărilor salvate la pasul 1.
+    Până la 3 pe eveniment, câte una pe zonă (AOI). Lista se păstrează în INTERIM, ca să existe și în setul public.
+    Activările din API-ul nou (EMSR656+) nu au miniaturi publicate pe pagină."""
+    f = INTERIM / "ems_thumbnails.json"
+    pages = RAW / "ems" / "pages"
+    if pages.exists():
+        out = {}
+        for page in sorted(pages.glob("*.html")):
+            urls = dict.fromkeys(re.findall(r'https://cems-mapping-website[^"]*_thumbnail\.jpg', page.read_text(errors="ignore")))
+            per_aoi = {}
+            for u in urls:
+                # două scheme de denumire: EMSR207_01MIRANDADOCORVO_02GRADING_… (până în 2019) și
+                # EMSR353_AOI01_DEL_PRODUCT_… (din 2019); hărțile de referință (REF) nu arată evenimentul
+                m = (re.search(r"/EMSR\d+_(\d+)([A-Z0-9]+)_\d*(DELINEATION|GRADING)_", u)
+                     or re.search(r"/EMSR\d+_AOI(\d+)()_(DEL|GRA|FEP)_", u))
+                if m:
+                    kind = {"D": "delimitarea zonei afectate", "G": "evaluarea pagubelor",
+                            "F": "prima estimare"}[m.group(3)[0]]
+                    per_aoi.setdefault(m.group(1), [u, f"{m.group(2).title() or 'zona ' + m.group(1)} · {kind}"])
+            if per_aoi:
+                out[page.stem] = list(per_aoi.values())[:3]
+        f.write_text(json.dumps(out, ensure_ascii=False))
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def group_names(lab, cat):
     out = {}
     for g in sorted(set(lab)):
@@ -115,6 +142,8 @@ def main():
                      "anom": an[f"top5_{s}"].astype(int).tolist(), "score": an[f"scor_{s}"].round(3).tolist()}
 
     num = lambda v, d=1: None if pd.isna(v) else round(float(v), d)
+    thumbs = thumbnails()
+    print("evenimente cu hărți EMS:", sum(e in thumbs for e in core["emsr_id"]), "din", len(core))
     events = []
     for i, r in core.iterrows():
         pt = wkt.loads(r["centroid"]) if isinstance(r["centroid"], str) else None
@@ -124,7 +153,7 @@ def main():
             "an": int(r["year"]), "data": str(r["t0"])[:10],
             "lon": num(pt.x, 2) if pt else None, "lat": num(pt.y, 2) if pt else None,
             "text": str(r["text"]), "aoi": num(r["aoi_area_km2"]), "ha": num(r["ems_mapped_area_ha"]),
-            "s2": int(r["s2_ok"]), "doar": int(an["doar_din_combinare"][i]),
+            "s2": int(r["s2_ok"]), "doar": int(an["doar_din_combinare"][i]), "img": thumbs.get(r["emsr_id"], []),
             "vals": {NICE[c]: num(r[c], 2) for c in ("era5_tp_event_mm", "era5_t2m_max_c", "era5_wind10m_max_ms",
                                                       "s1_flooded_km2", "s2_burnt_km2", "txt_people", "txt_deaths")},
             "dev": [[NICE[k], round(float(v), 1)] for k, v in dev.items()]})
@@ -194,6 +223,13 @@ HTML = r"""<!doctype html>
   td { padding:2px 0; border-bottom:1px solid #eee; }
   td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
   a { color:var(--accent); }
+  #detail figure { margin:8px 0 0; }
+  #detail figure img { width:100%; border:1px solid var(--line); border-radius:4px; display:block; background:var(--bg); }
+  #detail figcaption { color:var(--mute); font-size:12px; margin-top:3px; }
+  #strip { display:flex; gap:6px; margin-top:6px; }
+  #strip img { width:64px; height:46px; object-fit:cover; border:2px solid var(--line); border-radius:4px; cursor:pointer; }
+  #strip img.on { border-color:var(--accent); }
+  #detail iframe { width:100%; height:190px; border:1px solid var(--line); border-radius:4px; display:block; }
   button { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; margin-top:10px; }
   .tag { display:inline-block; padding:1px 7px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font-size:12px; margin:0 4px 4px 0; }
   @media (max-width:1000px) { main { grid-template-columns:1fr; padding:10px 16px; } #plot { height:440px; }
@@ -348,6 +384,13 @@ function render() {
   $("count").textContent = shown.length + " din " + E.length;
   $("axdesc").innerHTML = `<div><b>↔ Orizontală: ${esc(AX.name)}</b>${AX.text}</div><div><b>↕ Verticală: ${esc(AY.name)}</b>${AY.text}</div>`;
 }
+function pick(i, k) {
+  const m = E[i].img[k];
+  $("big").src = m[0]; $("big").alt = "Hartă Copernicus EMS: " + m[1];
+  $("mapa").href = m[0].replace("_thumbnail.jpg", ".pdf");
+  $("cap").textContent = m[1] + " · click pentru harta întreagă (PDF) · © Copernicus EMS";
+  document.querySelectorAll("#strip img").forEach((el, n) => el.classList.toggle("on", n === k));
+}
 function show(i) {
   const e = E[i], S = D.spaces[$("space").value], f = v => v === null ? "—" : v.toLocaleString("ro-RO");
   const rows = [["aria AOI (km²)", f(e.aoi)], ["suprafața mapată de EMS (ha)", f(e.ha)],
@@ -358,10 +401,17 @@ function show(i) {
       <a href="https://mapping.emergency.copernicus.eu/activations/${e.id}/" target="_blank" rel="noopener">pagina Copernicus EMS ↗</a></div>
     <div><span class="tag">${esc(S.n2[S.g2[i]])}</span>${S.anom[i] ? '<span class="tag">anomalie în acest spațiu</span>' : ""}
       ${e.doar ? '<span class="tag">anomalie doar din combinare</span>' : ""}${e.s2 ? "" : '<span class="tag">S2 cu nori</span>'}</div>
+    ${e.img.length ? `<h2>Harta făcută de Copernicus EMS</h2>
+      <figure><a id="mapa" target="_blank" rel="noopener"><img id="big" alt=""></a><figcaption id="cap"></figcaption></figure>
+      ${e.img.length > 1 ? `<div id="strip">${e.img.map((m, k) => `<img src="${m[0]}" alt="${esc(m[1])}" title="${esc(m[1])}" onclick="pick(${i},${k})">`).join("")}</div>` : ""}` : ""}
+    ${e.lat !== null ? `<h2>Unde s-a întâmplat</h2>
+      <iframe loading="lazy" title="Hartă cu locul evenimentului" src="https://www.openstreetmap.org/export/embed.html?bbox=${e.lon - 1.6},${e.lat - 1},${e.lon + 1.6},${e.lat + 1}&layer=mapnik&marker=${e.lat},${e.lon}"></iframe>
+      <div style="color:var(--mute);font-size:12px">© OpenStreetMap${e.img.length ? "" : " · pentru această activare EMS nu publică miniaturi ale hărților"}</div>` : ""}
     <h2>Raportul (text EMS)</h2><div class="txt">${esc(e.text)}</div>
     <h2>Valori</h2><table>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
     <h2>Cele mai mari abateri (z)</h2><table>${e.dev.map(d => `<tr><td>${d[0]}</td><td>${d[1] > 0 ? "+" : ""}${d[1].toLocaleString("ro-RO")}</td></tr>`).join("")}</table>
     <p style="color:var(--mute);font-size:12px">Scor de anomalie în acest spațiu: ${S.score[i].toLocaleString("ro-RO")} (rang mediu, 0–1).</p>`;
+  if (e.img.length) pick(i, 0);
 }
 $("views").innerHTML = VIEWS.map((v, i) => `<button onclick="view(${i})">${v.name}</button>`).join("");
 reset(); view(0);
