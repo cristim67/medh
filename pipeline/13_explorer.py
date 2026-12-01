@@ -217,7 +217,7 @@ HTML = r"""<!doctype html>
   #help { color:var(--mute); font-size:13px; margin:6px 0 0; }
   #count { font-weight:600; }
   /* panoul evenimentului: sertar peste pagină, cu derulare proprie */
-  #detail { position:fixed; top:0; right:0; height:100vh; width:min(430px,94vw); overflow-y:auto; z-index:10;
+  #detail { position:fixed; top:0; right:0; height:100vh; width:min(600px,94vw); overflow-y:auto; z-index:10;
             background:var(--card); border-left:1px solid var(--line); padding:14px 16px 24px;
             box-shadow:-8px 0 24px rgba(0,0,0,.12); transform:translateX(105%); transition:transform .2s ease; }
   #detail.open { transform:none; }
@@ -236,7 +236,7 @@ HTML = r"""<!doctype html>
   #strip { display:flex; gap:6px; margin-top:6px; }
   #strip img { width:64px; height:46px; object-fit:cover; border:2px solid var(--line); border-radius:4px; cursor:pointer; }
   #strip img.on { border-color:var(--accent); }
-  #detail iframe { width:100%; height:190px; border:1px solid var(--line); border-radius:4px; display:block; }
+  #detail iframe { width:100%; height:240px; border:1px solid var(--line); border-radius:4px; display:block; }
   button { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; margin-top:10px; }
   .tag { display:inline-block; padding:1px 7px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font-size:12px; margin:0 4px 4px 0; }
   @media (max-width:1000px) { main { grid-template-columns:1fr; padding:10px 16px; } #plot { height:440px; }
@@ -423,6 +423,8 @@ function show(i) {
 }
 function hide() { $("detail").classList.remove("open"); }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") hide(); });
+// click în afara sertarului îl închide; un click pe alt punct îl redeschide imediat, cu evenimentul nou
+document.addEventListener("mousedown", ev => { if (!$("detail").contains(ev.target)) hide(); });
 $("views").innerHTML = VIEWS.map((v, i) => `<button onclick="view(${i})">${v.name}</button>`).join("");
 reset(); view(0);
 $("plot").on("plotly_click", ev => { const i = ev.points[0].customdata; if (i !== undefined) show(i); });
