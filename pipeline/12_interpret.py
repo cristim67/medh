@@ -270,8 +270,11 @@ def main():
     mag = magnitude(core, Zo)
     wt = within_type(core, bge)
     cards = anomaly_cards(core, bge)
-    ix, iy = fig_central(core, Zo, ax, mag)
-    print("figura centrală:", ix, "(hectare) ×", iy, "(oameni)")
+    if core["emdat_affected"].notna().sum() >= 15:
+        ix, iy = fig_central(core, Zo, ax, mag)
+        print("figura centrală:", ix, "(hectare) ×", iy, "(oameni)")
+    else:  # setul public nu are EM-DAT: axa oamenilor nu se poate alege, figura versionată rămâne
+        print("fără EM-DAT: figura centrală nu se regenerează; coloana EM-DAT din raport rămâne goală")
     assert np.allclose(ax[["pondere_imagine", "pondere_meteo", "pondere_text"]].sum(1), 1, atol=1e-6)
     assert not np.isnan(Zo).any()
 
