@@ -198,7 +198,7 @@ HTML = r"""<!doctype html>
   header { padding:14px 20px 6px; }
   h1 { font:600 19px Georgia,serif; margin:0 0 2px; }
   header p { margin:0; color:var(--mute); max-width:1100px; }
-  main { display:grid; grid-template-columns:250px minmax(0,1fr) 330px; gap:12px; padding:10px 20px 20px; align-items:start; }
+  main { display:grid; grid-template-columns:250px minmax(0,1fr); gap:12px; padding:10px 20px 20px; align-items:start; }
   section { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px; }
   h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:12px 0 5px; }
   h2:first-child { margin-top:0; }
@@ -216,6 +216,13 @@ HTML = r"""<!doctype html>
   #views button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
   #help { color:var(--mute); font-size:13px; margin:6px 0 0; }
   #count { font-weight:600; }
+  /* panoul evenimentului: sertar peste pagină, cu derulare proprie */
+  #detail { position:fixed; top:0; right:0; height:100vh; width:min(430px,94vw); overflow-y:auto; z-index:10;
+            background:var(--card); border-left:1px solid var(--line); padding:14px 16px 24px;
+            box-shadow:-8px 0 24px rgba(0,0,0,.12); transform:translateX(105%); transition:transform .2s ease; }
+  #detail.open { transform:none; }
+  @media (prefers-reduced-motion: reduce) { #detail { transition:none; } }
+  #close { float:right; margin:0 0 6px 8px; padding:2px 9px; font-size:16px; line-height:1.3; }
   #detail h3 { font:600 16px Georgia,serif; margin:0 0 4px; }
   #detail .meta { color:var(--mute); margin-bottom:8px; }
   #detail .txt { background:var(--bg); border-radius:4px; padding:8px; max-height:210px; overflow:auto; font-size:13px; }
@@ -278,8 +285,8 @@ HTML = r"""<!doctype html>
     <div id="plot"></div>
     <div id="axdesc"></div>
   </section>
-  <section id="detail"><h2>Evenimentul ales</h2><p style="color:var(--mute)">Click pe un punct din grafic.</p></section>
 </main>
+<aside id="detail" aria-label="Evenimentul ales"></aside>
 <script>
 const D = __DATA__;
 const E = D.events, $ = id => document.getElementById(id);
@@ -395,7 +402,7 @@ function show(i) {
   const e = E[i], S = D.spaces[$("space").value], f = v => v === null ? "—" : v.toLocaleString("ro-RO");
   const rows = [["aria AOI (km²)", f(e.aoi)], ["suprafața mapată de EMS (ha)", f(e.ha)],
     ...Object.entries(e.vals).map(([k, v]) => [k, f(v)])];
-  $("detail").innerHTML = `<h2>Evenimentul ales</h2>
+  $("detail").innerHTML = `<button id="close" aria-label="Închide panoul" title="Închide (Esc)" onclick="hide()">✕</button><h2>Evenimentul ales</h2>
     <h3>${esc(e.name)}</h3>
     <div class="meta">${e.id} · ${e.tip} · ${esc(e.tara)} · ${e.data}${e.lat !== null ? ` · ${e.lat}°N, ${e.lon}°E` : ""}<br>
       <a href="https://mapping.emergency.copernicus.eu/activations/${e.id}/" target="_blank" rel="noopener">pagina Copernicus EMS ↗</a></div>
@@ -412,7 +419,10 @@ function show(i) {
     <h2>Cele mai mari abateri (z)</h2><table>${e.dev.map(d => `<tr><td>${d[0]}</td><td>${d[1] > 0 ? "+" : ""}${d[1].toLocaleString("ro-RO")}</td></tr>`).join("")}</table>
     <p style="color:var(--mute);font-size:12px">Scor de anomalie în acest spațiu: ${S.score[i].toLocaleString("ro-RO")} (rang mediu, 0–1).</p>`;
   if (e.img.length) pick(i, 0);
+  $("detail").classList.add("open"); $("detail").scrollTop = 0;
 }
+function hide() { $("detail").classList.remove("open"); }
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") hide(); });
 $("views").innerHTML = VIEWS.map((v, i) => `<button onclick="view(${i})">${v.name}</button>`).join("");
 reset(); view(0);
 $("plot").on("plotly_click", ev => { const i = ev.points[0].customdata; if (i !== undefined) show(i); });
