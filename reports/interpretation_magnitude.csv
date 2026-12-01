@@ -1,0 +1,100 @@
+subset,tinta,axa,rho,lo,hi,n,semnificativ
+toate,suprafața EMS (ha),PC1,-0.1361,-0.2249,-0.0279,370,True
+toate,suprafața EMS (ha),PC2,0.0787,-0.0195,0.1853,370,False
+toate,suprafața EMS (ha),PC3,0.1066,0.0088,0.1994,370,True
+toate,suprafața EMS (ha),PC4,0.4639,0.3763,0.5485,370,True
+toate,suprafața EMS (ha),PC5,0.1245,0.0319,0.2246,370,True
+toate,suprafața EMS (ha),PC6,-0.1925,-0.2997,-0.0930,370,True
+toate,suprafața EMS (ha),PC7,0.1212,0.0126,0.2214,370,True
+toate,suprafața EMS (ha),PC8,0.0187,-0.0922,0.1088,370,False
+toate,suprafața EMS (ha),PC9,-0.0211,-0.1362,0.0790,370,False
+toate,suprafața EMS (ha),PC10,-0.3943,-0.4692,-0.3041,370,True
+toate,suprafața EMS (ha),PC11,0.0806,-0.0225,0.1869,370,False
+toate,EM-DAT afectați,PC1,-0.3305,-0.4898,-0.1543,122,True
+toate,EM-DAT afectați,PC2,-0.1049,-0.2817,0.0785,122,False
+toate,EM-DAT afectați,PC3,-0.2137,-0.3694,-0.0375,122,True
+toate,EM-DAT afectați,PC4,0.0524,-0.1235,0.2282,122,False
+toate,EM-DAT afectați,PC5,0.0607,-0.1055,0.2323,122,False
+toate,EM-DAT afectați,PC6,0.2946,0.1110,0.4510,122,True
+toate,EM-DAT afectați,PC7,-0.0660,-0.2289,0.1253,122,False
+toate,EM-DAT afectați,PC8,-0.0931,-0.2457,0.0803,122,False
+toate,EM-DAT afectați,PC9,0.0528,-0.1104,0.2190,122,False
+toate,EM-DAT afectați,PC10,0.0153,-0.1324,0.1767,122,False
+toate,EM-DAT afectați,PC11,-0.1464,-0.2951,0.0180,122,False
+toate,aria AOI,PC1,0.4858,0.4044,0.5557,391,True
+toate,aria AOI,PC2,0.1985,0.0956,0.2871,391,True
+toate,aria AOI,PC3,0.1156,0.0170,0.2083,391,True
+toate,aria AOI,PC4,0.4082,0.3252,0.4788,391,True
+toate,aria AOI,PC5,0.0582,-0.0400,0.1684,391,False
+toate,aria AOI,PC6,-0.1294,-0.2219,-0.0376,391,True
+toate,aria AOI,PC7,-0.0122,-0.1181,0.0971,391,False
+toate,aria AOI,PC8,0.0700,-0.0251,0.1560,391,False
+toate,aria AOI,PC9,-0.0106,-0.1046,0.1072,391,False
+toate,aria AOI,PC10,-0.3927,-0.4748,-0.2954,391,True
+toate,aria AOI,PC11,0.1023,-0.0050,0.1991,391,False
+incendii,suprafața EMS (ha),PC1,-0.2856,-0.4012,-0.1662,230,True
+incendii,suprafața EMS (ha),PC2,0.1154,-0.0260,0.2369,230,False
+incendii,suprafața EMS (ha),PC3,0.1546,0.0373,0.2662,230,True
+incendii,suprafața EMS (ha),PC4,0.6354,0.5409,0.7045,230,True
+incendii,suprafața EMS (ha),PC5,0.2228,0.0967,0.3438,230,True
+incendii,suprafața EMS (ha),PC6,-0.2566,-0.3730,-0.1337,230,True
+incendii,suprafața EMS (ha),PC7,0.0597,-0.0677,0.2011,230,False
+incendii,suprafața EMS (ha),PC8,0.0516,-0.0810,0.1781,230,False
+incendii,suprafața EMS (ha),PC9,-0.0421,-0.1674,0.0786,230,False
+incendii,suprafața EMS (ha),PC10,-0.4491,-0.5475,-0.3283,230,True
+incendii,suprafața EMS (ha),PC11,0.0842,-0.0495,0.2155,230,False
+incendii,EM-DAT afectați,PC1,-0.1586,-0.4023,0.0732,63,False
+incendii,EM-DAT afectați,PC2,-0.1491,-0.3913,0.0933,63,False
+incendii,EM-DAT afectați,PC3,-0.3497,-0.5718,-0.0870,63,True
+incendii,EM-DAT afectați,PC4,-0.0798,-0.3260,0.1729,63,False
+incendii,EM-DAT afectați,PC5,0.0770,-0.1875,0.3362,63,False
+incendii,EM-DAT afectați,PC6,0.3242,0.0495,0.5445,63,True
+incendii,EM-DAT afectați,PC7,0.0796,-0.1643,0.3424,63,False
+incendii,EM-DAT afectați,PC8,0.0168,-0.2057,0.2558,63,False
+incendii,EM-DAT afectați,PC9,0.2082,-0.0393,0.4242,63,False
+incendii,EM-DAT afectați,PC10,0.2330,-0.0094,0.4754,63,False
+incendii,EM-DAT afectați,PC11,-0.1684,-0.3758,0.0953,63,False
+incendii,aria AOI,PC1,-0.0692,-0.1784,0.0687,235,False
+incendii,aria AOI,PC2,0.2635,0.1290,0.3805,235,True
+incendii,aria AOI,PC3,0.0560,-0.0552,0.1620,235,False
+incendii,aria AOI,PC4,0.4801,0.3719,0.5732,235,True
+incendii,aria AOI,PC5,-0.0338,-0.1728,0.0988,235,False
+incendii,aria AOI,PC6,-0.1982,-0.3120,-0.0766,235,True
+incendii,aria AOI,PC7,-0.1093,-0.2362,0.0209,235,False
+incendii,aria AOI,PC8,0.1091,-0.0115,0.2371,235,False
+incendii,aria AOI,PC9,-0.0806,-0.2231,0.0488,235,False
+incendii,aria AOI,PC10,-0.4842,-0.5813,-0.3741,235,True
+incendii,aria AOI,PC11,-0.0166,-0.1439,0.1177,235,False
+inundații,suprafața EMS (ha),PC1,0.2988,0.1299,0.4678,129,True
+inundații,suprafața EMS (ha),PC2,0.0478,-0.1273,0.2073,129,False
+inundații,suprafața EMS (ha),PC3,0.1160,-0.0458,0.2743,129,False
+inundații,suprafața EMS (ha),PC4,0.2291,0.0605,0.4012,129,True
+inundații,suprafața EMS (ha),PC5,-0.0188,-0.1984,0.1363,129,False
+inundații,suprafața EMS (ha),PC6,-0.0434,-0.2016,0.1181,129,False
+inundații,suprafața EMS (ha),PC7,0.2809,0.1269,0.4345,129,True
+inundații,suprafața EMS (ha),PC8,-0.0574,-0.2283,0.1202,129,False
+inundații,suprafața EMS (ha),PC9,-0.0027,-0.1796,0.1678,129,False
+inundații,suprafața EMS (ha),PC10,-0.3923,-0.5494,-0.2542,129,True
+inundații,suprafața EMS (ha),PC11,0.0399,-0.1314,0.2145,129,False
+inundații,EM-DAT afectați,PC1,-0.1229,-0.3835,0.1745,56,False
+inundații,EM-DAT afectați,PC2,0.0489,-0.2027,0.3057,56,False
+inundații,EM-DAT afectați,PC3,0.0224,-0.2228,0.2867,56,False
+inundații,EM-DAT afectați,PC4,0.1234,-0.1465,0.3724,56,False
+inundații,EM-DAT afectați,PC5,0.1614,-0.1077,0.4132,56,False
+inundații,EM-DAT afectați,PC6,0.2636,0.0143,0.5205,56,True
+inundații,EM-DAT afectați,PC7,-0.3420,-0.5687,-0.1015,56,True
+inundații,EM-DAT afectați,PC8,-0.1400,-0.3669,0.1091,56,False
+inundații,EM-DAT afectați,PC9,-0.2151,-0.4930,0.0279,56,False
+inundații,EM-DAT afectați,PC10,-0.1278,-0.3746,0.1077,56,False
+inundații,EM-DAT afectați,PC11,-0.0601,-0.3162,0.2428,56,False
+inundații,aria AOI,PC1,0.3579,0.1846,0.4902,135,True
+inundații,aria AOI,PC2,0.0834,-0.0786,0.2435,135,False
+inundații,aria AOI,PC3,0.1790,0.0234,0.3333,135,True
+inundații,aria AOI,PC4,0.2096,0.0325,0.3519,135,True
+inundații,aria AOI,PC5,0.0053,-0.1509,0.1684,135,False
+inundații,aria AOI,PC6,-0.0916,-0.2496,0.0700,135,False
+inundații,aria AOI,PC7,0.1056,-0.0677,0.2635,135,False
+inundații,aria AOI,PC8,-0.0305,-0.1946,0.1513,135,False
+inundații,aria AOI,PC9,0.0262,-0.1306,0.2071,135,False
+inundații,aria AOI,PC10,-0.4824,-0.6098,-0.3326,135,True
+inundații,aria AOI,PC11,0.0941,-0.0888,0.2645,135,False

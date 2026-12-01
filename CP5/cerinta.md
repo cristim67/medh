@@ -1,0 +1,1 @@
+CP5_<cod> + link către explorator. Slide 2: ce înseamnă componentele și grupurile găsite pentru fenomenul studiat, răspunsul la întrebarea de la CP0 și limitele lui. Exploratorul are filtre pe perioadă, obiect, sursă și grup; notebook-ul rulează de la zero din repo (README cu pașii).

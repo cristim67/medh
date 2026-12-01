@@ -27,6 +27,11 @@ medh/
 │   ├── CP3_U19.pdf
 │   ├── relatii_U19.md        # protocol, tabelul PCA vs. metoda aleasă pe surse, harta relațiilor
 │   └── cerinta.md
+├── CP4/                      # structuri: grupări și anomalii (săpt. 10)
+│   ├── CP4_U19.pptx
+│   ├── CP4_U19.pdf
+│   ├── structuri_U19.md      # o sursă vs. toate, bootstrap, anomalii, caz nevăzut, ablație, pivot
+│   └── cerinta.md
 ├── pipeline/
 │   ├── config.py             # perioada, tipurile, țările, ferestrele pre/post, proiectul GEE
 │   ├── 01_ems.py             # activările Copernicus EMS: text, AOI, suprafața mapată
@@ -38,7 +43,14 @@ medh/
 │   ├── 07_text.py            # text: data evenimentului, cifre de magnitudine, embeddings BGE-M3
 │   ├── 08_explore.py         # analiza uni/bivariată, RV între surse, PCA pe LOYO + metrici
 │   ├── 09_relations.py       # harta relațiilor: MI, CCA, grafuri kNN, aportul surselor la magnitudine
-│   └── 10_representations.py # PCA vs. autoencoder / kernel PCA / UMAP / CCA, pe surse, seed-uri, subperioade
+│   ├── 10_representations.py # PCA vs. autoencoder / kernel PCA / UMAP / CCA, pe surse, seed-uri, subperioade
+│   ├── 11_structures.py      # grupări și anomalii în spațiul redus: o sursă vs. toate, bootstrap, caz nevăzut
+│   ├── 12_interpret.py       # ce înseamnă axele, ce poartă despre magnitudine, figura centrală
+│   ├── 13_explorer.py        # exploratorul interactiv → docs/index.html
+│   └── export_public.py      # setul public versionat (data/public), fără EM-DAT
+├── docs/index.html           # exploratorul (GitHub Pages)
+├── notebook/U19_explorare.ipynb  # notebook reproductibil, rulează dintr-o clonă curată
+├── data/public/              # tabelul aliniat + trăsături de text + BGE-M3, fără valorile EM-DAT
 ├── reports/                  # generate de pipeline
 │   ├── coverage.md           # pâlnia de aliniere, pe tip și an
 │   ├── coverage.csv
@@ -56,6 +68,19 @@ medh/
 └── uv.lock
 ```
 
+## Explorator și notebook
+
+- **Explorator:** <https://cristim67.github.io/medh/> — filtre pe perioadă, obiect, sursă și grup; click pe punct deschide evenimentul.
+- **Notebook, dintr-o clonă curată** (sub un minut, fără conturi sau descărcări de date):
+
+```bash
+git clone https://github.com/cristim67/medh && cd medh
+uv sync
+uv run jupyter nbconvert --to notebook --execute --inplace notebook/U19_explorare.ipynb
+```
+
+Notebook-ul folosește `data/public/`. Valorile EM-DAT nu sunt acolo (licența nu permite redistribuirea), deci rezultatele despre persoanele afectate se refac doar după pașii 01–07 cu export propriu.
+
 ## Rulare
 
 ```bash
@@ -70,7 +95,12 @@ uv run python pipeline/07_text.py     # trăsături de text + BGE-M3 (descarcă 
 uv run python pipeline/08_explore.py  # analiza uni/bivariată + PCA pe LOYO
 uv run python pipeline/09_relations.py        # harta relațiilor între surse
 uv run python pipeline/10_representations.py  # tabelul principal CP3 (~1–2 min)
+uv run python pipeline/11_structures.py       # grupări și anomalii CP4 (~1–2 min)
+uv run python pipeline/12_interpret.py        # interpretarea axelor + figura centrală (CP5)
+uv run python pipeline/13_explorer.py         # exploratorul (docs/index.html)
 ```
+
+Cu datele deja descărcate, `./run_all.sh` reface pașii 05–12 (toate rapoartele și figurile) dintr-o comandă.
 
 Opțiuni de test: `--limit N`, `--codes EMSR207,EMSR692`, `--refresh` (ignoră cache-ul).
 
@@ -88,5 +118,7 @@ Opțiuni de test: `--limit N`, `--codes EMSR207,EMSR692`, `--refresh` (ignoră c
 | 8 | `pipeline/08_explore.py` | `reports/feature_dictionary.csv`, `univariate.csv`, `spearman.csv`, `block_rv_*.csv`, `magnitude_by_source.md`, `pca_loyo.md`, `pca_metrics.csv`, `pca_k_sweep.csv`, `pca_loadings.csv`, `figures/` |
 | 9 | `pipeline/09_relations.py` | `reports/relations.md`, `mi_magnitude.csv`, `cca_pairs.csv`, `knn_overlap.csv`, `magnitude_increment.csv`, `hedging.csv`, `figures/relations_map.png`, `figures/mi_magnitude.png` |
 | 10 | `pipeline/10_representations.py` | `reports/representations.md`, `representations_runs.csv`, `representations_summary.csv`, `representations_stability.csv`, `figures/representations.png` |
+| 11 | `pipeline/11_structures.py` | `reports/structures.md`, `structures_clusters.csv`, `structures_unseen.csv`, `structures_k.csv`, `structures_anomalies.csv`, `structures_assignments.csv`, `figures/structures.png` |
+| 12 | `pipeline/12_interpret.py` | `reports/interpretation.md`, `interpretation_axes.csv`, `interpretation_magnitude.csv`, `figures/central.png` |
 
 `data/` nu e versionat: totul se regenerează din scripturi.

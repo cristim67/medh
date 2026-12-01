@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
+if not INTERIM.exists():  # clonă fără date descărcate: setul public versionat (fără valorile EM-DAT)
+    INTERIM = ROOT / "data" / "public"
 REPORTS = ROOT / "reports"
 
 YEARS = (2017, 2025)
