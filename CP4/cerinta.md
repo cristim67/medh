@@ -1,0 +1,1 @@
+CP4_<cod>. Slide 2: grupările și anomaliile găsite în spațiul redus (clustering, outlieri), cu metricile lor (silhouette, stabilitate la bootstrap) și dovada centrală: ce structură apare doar din combinarea surselor și nu din fiecare sursă separat (tabel sau figură comparativă). Link repo obligatoriu.

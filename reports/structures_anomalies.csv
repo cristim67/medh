@@ -1,0 +1,392 @@
+emsr_id,name,category,countries,year,scor_imagine,top5_imagine,scor_meteo,top5_meteo,scor_text,top5_text,scor_toate,top5_toate,scor_fără imagine,top5_fără imagine,scor_fără meteo,top5_fără meteo,scor_fără text,top5_fără text,doar_din_combinare
+EMSR207,Forest fires in Leiria District- Portugal,fire,Portugal,2017,0.7067,False,0.3325,False,0.8389,False,0.6198,False,0.3384,False,0.6249,False,0.6624,False,False
+EMSR209,Forest Fires in Donana- Huelva Province,fire,Spain,2017,0.5055,False,0.4876,False,0.7306,False,0.8389,False,0.9028,True,0.8065,False,0.3700,False,False
+EMSR210,Forest Fires in Rio Tinto- Huelva Province,fire,Spain,2017,0.2029,False,0.1978,False,0.8124,False,0.7911,False,0.9412,True,0.8329,False,0.1876,False,False
+EMSR211,Forest Fires in Castellon Province,fire,Spain,2017,0.4493,False,0.3811,False,0.7494,False,0.6616,False,0.5601,False,0.7434,False,0.4731,False,False
+EMSR213,Forest Fire in Southern Italy,fire,Italy,2017,0.8022,False,0.1168,False,0.5507,False,0.7604,False,0.5823,False,0.7630,False,0.7596,False,False
+EMSR214,Forest Fires in Southern France,fire,France,2017,0.8721,False,0.5047,False,0.4246,False,0.7732,False,0.5720,False,0.8397,False,0.7485,False,False
+EMSR215,Flood in Braunschweig,flood,Germany,2017,0.2310,False,0.4126,False,0.7894,False,0.2600,False,0.3316,False,0.2677,False,0.1850,False,False
+EMSR216,Forest fire in Natural Reserve of Calar,fire,Spain,2017,0.4203,False,0.0929,False,0.7178,False,0.6249,False,0.8747,False,0.6982,False,0.1194,False,False
+EMSR217,Forest fire in southern Albania,fire,Albania,2017,0.2685,False,0.4433,False,0.7562,False,0.4280,False,0.3291,False,0.5013,False,0.3802,False,False
+EMSR219,Wildfire in Jaen,fire,Spain,2017,0.7178,False,0.1620,False,0.6326,False,0.6377,False,0.5959,False,0.6616,False,0.4356,False,False
+EMSR221,Forest fire in Corsica- France,fire,France,2017,0.8457,False,0.6888,False,0.6667,False,0.7724,False,0.7715,False,0.7758,False,0.7255,False,False
+EMSR223,Windfall damage in Poland,storm,Poland,2017,0.3103,False,0.3555,False,0.8039,False,0.4425,False,0.6360,False,0.4552,False,0.1765,False,False
+EMSR224,Forest fire in Zakynthos Island and North-Eastern Attika- Greece,fire,Greece,2017,0.6564,False,0.6436,False,0.8159,False,0.6829,False,0.6948,False,0.6948,False,0.7127,False,False
+EMSR225,Storm in Friuli- Italy,storm,Italy,2017,0.2404,False,0.7775,False,0.7869,False,0.6812,False,0.7673,False,0.6650,False,0.7536,False,False
+EMSR227,Forest fire in Leon- Spain,fire,Spain,2017,0.8977,False,0.3785,False,0.6181,False,0.7690,False,0.4996,False,0.7945,False,0.7852,False,False
+EMSR228,Flooding in Northern Ireland- United Kingdom,flood,United Kingdom,2017,0.1475,False,0.1057,False,0.8261,False,0.7033,False,0.8900,False,0.7656,False,0.0247,False,False
+EMSR230,Forest Fire in Nagyivan- Hungary,fire,Hungary,2017,0.7280,False,0.3811,False,0.8696,True,0.8184,False,0.7911,False,0.8602,False,0.6777,False,False
+EMSR231,Flood in North Western Ireland ,flood,Ireland,2017,0.2643,False,0.1381,False,0.8977,True,0.3240,False,0.3598,False,0.3086,False,0.1671,False,False
+EMSR232,Hurricane Irma in Antilles Islands,storm,France,2017,0.3743,False,0.9829,True,0.8798,True,0.8858,False,0.9412,True,0.3640,False,0.8866,False,False
+EMSR237,Forest fire in Andalusia- Spain,fire,Spain,2017,0.4791,False,0.5857,False,0.5158,False,0.5524,False,0.6547,False,0.5311,False,0.4706,False,False
+EMSR238,Flood in Tuscany- Italy,flood,Italy,2017,0.8593,False,0.8389,False,0.7298,False,0.9437,True,0.6939,False,0.9224,True,0.9386,True,False
+EMSR242,Forest Fire in Western Achaia- Greece,fire,Greece,2017,0.3393,False,0.4058,False,0.6880,False,0.5695,False,0.6300,False,0.5627,False,0.3342,False,False
+EMSR248,Forest Fires in Castilla y Leon region- Spain,fire,Spain,2017,0.3845,False,0.2992,False,0.1893,False,0.3802,False,0.2864,False,0.4288,False,0.4075,False,False
+EMSR249,Hurricane Ophelia in Ireland,storm,Ireland,2017,0.1645,False,0.8534,False,0.8747,True,0.7681,False,0.8815,False,0.4783,False,0.6266,False,False
+EMSR250,Forest fire Portugal,fire,Portugal,2017,0.9318,True,0.6036,False,0.8090,False,0.9906,True,0.9940,True,0.9949,True,0.9292,True,False
+EMSR251,Floods in Norway,flood,Norway,2017,0.1986,False,0.5916,False,0.5286,False,0.2191,False,0.4493,False,0.2523,False,0.1441,False,False
+EMSR252,Wildfire in Corsica,fire,France,2017,0.6837,False,0.7110,False,0.7238,False,0.7673,False,0.5635,False,0.7460,False,0.7340,False,False
+EMSR253,Forest fire in Piemonte- Italy,fire,Italy,2017,0.9872,True,0.8721,True,0.8781,True,0.8781,False,0.9267,True,0.9693,True,0.9983,True,False
+EMSR254,Forest Fires in Castilla y Leon region- Spain,fire,Spain,2017,0.8474,False,0.3461,False,0.2199,False,0.5814,False,0.4075,False,0.6377,False,0.8124,False,False
+EMSR255,Wind Storm in Saxony- Germany,storm,Germany,2017,0.5004,False,0.6061,False,0.7161,False,0.5183,False,0.6181,False,0.4996,False,0.5286,False,False
+EMSR257,Flood in Attika- Greece,flood,Greece,2017,0.9233,True,0.5166,False,0.6164,False,0.9105,True,0.9889,True,0.9685,True,0.8329,False,False
+EMSR258,Flood in Albania,flood,Albania,2017,0.5226,False,0.5899,False,0.8133,False,0.8832,False,0.9471,True,0.8755,False,0.3453,False,False
+EMSR259,Forest Fire in Aragon,fire,Spain,2017,0.3538,False,0.5362,False,0.4433,False,0.5669,False,0.5439,False,0.4194,False,0.3154,False,False
+EMSR260,Flood in Northern Italy,flood,Italy,2017,0.8500,False,0.5209,False,0.3086,False,0.7690,False,0.4126,False,0.7519,False,0.8977,False,False
+EMSR261,Floods in Lower Saxony- Germany,flood,Germany,2017,0.2745,False,0.6880,False,0.6198,False,0.2609,False,0.7059,False,0.3632,False,0.3487,False,False
+EMSR265,Floods in Northern France,flood,France,2018,0.7775,False,0.4135,False,0.4996,False,0.5524,False,0.6104,False,0.6385,False,0.5635,False,False
+EMSR266,Wind Storm Friederike in Central West Germany,storm,Germany,2018,0.7238,False,0.7570,False,0.6675,False,0.8090,False,0.9105,True,0.8389,False,0.6760,False,False
+EMSR267,Flood in Silute- Lithuania,flood,Lithuania,2018,0.7809,False,0.7545,False,0.6334,False,0.7067,False,0.5320,False,0.6905,False,0.6931,False,False
+EMSR268,Flood in Central and Eastern Latvia,flood,Latvia,2018,0.9284,True,0.6121,False,0.7843,False,0.9454,True,0.3589,False,0.9437,True,0.9378,True,False
+EMSR271,Floods in Central Greece,flood,Greece,2018,0.6445,False,0.6633,False,0.7707,False,0.4416,False,0.4135,False,0.4885,False,0.5038,False,False
+EMSR273,Flood in North Western Albania,flood,Albania,2018,0.2566,False,0.7076,False,0.6957,False,0.5183,False,0.5831,False,0.4970,False,0.4416,False,False
+EMSR275,Floods in Central Croatia,flood,Croatia,2018,0.3061,False,0.3188,False,0.7724,False,0.3589,False,0.5558,False,0.4450,False,0.1321,False,False
+EMSR276,Wind Storm Friederike in Central West Germany II,storm,Germany,2018,0.5124,False,0.4680,False,0.6488,False,0.6078,False,0.6709,False,0.4842,False,0.5098,False,False
+EMSR277,Flood in Thrace- Greece,flood,Greece,2018,0.9744,True,0.1424,False,0.4731,False,0.9096,True,0.2438,False,0.9156,True,0.9565,True,False
+EMSR278,Forest Fire in Tenerife- Spain,fire,Spain,2018,0.3188,False,0.6351,False,0.6999,False,0.4945,False,0.5601,False,0.4544,False,0.2984,False,False
+EMSR279,Flood in the Ebro river basin- Spain,flood,Spain,2018,0.8542,False,0.2157,False,0.6965,False,0.6598,False,0.2413,False,0.6488,False,0.6351,False,False
+EMSR280,Floods in Dalarna- Sweden,flood,Sweden,2018,0.5465,False,0.5277,False,0.5934,False,0.3922,False,0.4689,False,0.4416,False,0.4987,False,False
+EMSR281,Wildfires in Northern Scotland,fire,United Kingdom,2018,0.4126,False,0.4049,False,0.8116,False,0.6130,False,0.7383,False,0.5431,False,0.3572,False,False
+EMSR283,Floods in Norway,flood,Norway,2018,0.6488,False,0.4049,False,0.6436,False,0.3691,False,0.3410,False,0.3922,False,0.4322,False,False
+EMSR284,Floods in Finland,flood,Finland|Sweden,2018,0.2464,False,0.3708,False,0.5328,False,0.3376,False,0.3581,False,0.2413,False,0.2779,False,False
+EMSR287,Flood in Saxony,flood,Germany,2018,0.0605,False,0.3274,False,0.8713,True,0.6411,False,0.8986,True,0.6266,False,0.1091,False,False
+EMSR288,Forest fire NW Spain,fire,Spain,2018,0.4280,False,0.3939,False,0.4356,False,0.4467,False,0.6292,False,0.4015,False,0.3862,False,False
+EMSR290,Forest fire in Sweden,fire,Sweden,2018,0.2967,False,0.2720,False,0.6419,False,0.3461,False,0.3896,False,0.4126,False,0.2899,False,False
+EMSR291,Wildfire in England,fire,United Kingdom,2018,0.5226,False,0.6036,False,0.8593,True,0.7323,False,0.8159,False,0.7323,False,0.5558,False,False
+EMSR292,Flood in North Eastern Greece,flood,Greece,2018,0.9327,True,0.5635,False,0.5891,False,0.8602,False,0.4101,False,0.8917,True,0.8321,False,False
+EMSR293,Flood in Romania,flood,Romania,2018,0.7894,False,0.4851,False,0.8124,False,0.7545,False,0.6377,False,0.7980,False,0.6633,False,False
+EMSR294,Floods west of Athens- Greece ,flood,Greece,2018,0.3436,False,0.6760,False,0.7400,False,0.9429,True,0.9923,True,0.9889,True,0.3188,False,True
+EMSR295,Forest fire in Saxony-Anhalt- Germany,fire,Germany,2018,0.8082,False,0.4331,False,0.6692,False,0.6888,False,0.4928,False,0.7238,False,0.7306,False,False
+EMSR298,Forest Fire in Central Sweden,fire,Sweden,2018,0.2003,False,0.1398,False,0.6104,False,0.3299,False,0.3657,False,0.3623,False,0.1483,False,False
+EMSR299,Forest Fire in Latvia,fire,Latvia,2018,0.6121,False,0.1986,False,0.7894,False,0.4535,False,0.3546,False,0.5993,False,0.5968,False,False
+EMSR300,Forest Fires in Attika- Greece,fire,Greece,2018,0.7562,False,0.3802,False,0.6658,False,0.6232,False,0.3214,False,0.5959,False,0.7383,False,False
+EMSR301,Forest Fire in Latvia,fire,Latvia,2018,0.3436,False,0.4834,False,0.8491,False,0.3581,False,0.4228,False,0.3700,False,0.1313,False,False
+EMSR302,Wildfire in Andalucia- Spain,fire,Spain,2018,0.2259,False,0.6624,False,0.5107,False,0.5550,False,0.7298,False,0.5541,False,0.2447,False,False
+EMSR303,Forest Fire in Faro- Portugal,fire,Portugal,2018,0.6130,False,0.5038,False,0.3214,False,0.4970,False,0.3887,False,0.5482,False,0.4928,False,False
+EMSR305,Forest Fire in Valencia- Spain,fire,Spain,2018,0.3521,False,0.3043,False,0.6223,False,0.7511,False,0.9327,True,0.8431,False,0.2344,False,False
+EMSR306,Forest Fire in Evia Island- Greece,fire,Greece,2018,0.5354,False,0.4689,False,0.3078,False,0.3248,False,0.2788,False,0.4288,False,0.6326,False,False
+EMSR307,"Forest Fire in Jüterborg, Germany",fire,Germany,2018,0.3606,False,0.1279,False,0.6931,False,0.7715,False,0.8440,False,0.7818,False,0.4263,False,False
+EMSR308,Flood in Bavaria- Germany,flood,Germany,2018,0.3887,False,0.6871,False,0.7468,False,0.5004,False,0.5814,False,0.4237,False,0.3367,False,False
+EMSR315,Fire in Brandenburg- Germany,fire,Germany,2018,0.4629,False,0.6044,False,0.9062,True,0.4638,False,0.4399,False,0.5345,False,0.5388,False,False
+EMSR316,Forest Fire in Tuscany- Italy,fire,Italy,2018,0.3853,False,0.2319,False,0.8167,False,0.3640,False,0.5652,False,0.4425,False,0.2515,False,False
+EMSR323,Flood in Balearic Island- Spain,flood,Spain,2018,0.2344,False,0.8687,True,0.9727,True,0.9889,True,0.9923,True,0.9881,True,0.5848,False,False
+EMSR324,Floods in Aude- France,flood,France,2018,0.7417,False,0.8039,False,0.7545,False,0.8252,False,0.8338,False,0.8312,False,0.6394,False,False
+EMSR326,Flash Flood in Malaga- Spain,flood,Spain,2018,0.6002,False,0.5072,False,0.5584,False,0.5644,False,0.4740,False,0.5328,False,0.5200,False,False
+EMSR327,Flash Flood in Andalusia- Spain,flood,Spain,2018,0.7323,False,0.4527,False,0.5754,False,0.6803,False,0.5396,False,0.6795,False,0.6547,False,False
+EMSR329,Flood in southern Sardinia- Italy ,flood,Italy,2018,0.9003,False,0.2984,False,0.7562,False,0.9071,True,0.5328,False,0.8951,True,0.8832,False,False
+EMSR330,Flood in Sicily- Italy,flood,Italy,2018,0.9685,True,0.2029,False,0.5311,False,0.9062,True,0.4177,False,0.9079,True,0.9702,True,False
+EMSR331,Forest Fire in Sithonia- Greece,fire,Greece,2018,0.4271,False,0.8193,False,0.5720,False,0.6564,False,0.8210,False,0.3794,False,0.8167,False,False
+EMSR332,Flood in Veneto- Italy,flood,Italy,2018,0.6948,False,0.3299,False,0.4160,False,0.4723,False,0.4467,False,0.5865,False,0.3819,False,False
+EMSR333,Flood in Sicily- Italy,flood,Italy,2018,0.9736,True,0.2890,False,0.5379,False,0.9113,True,0.3930,False,0.8926,True,0.9599,True,False
+EMSR334,Wind Storm in north-east of Italy,storm,Italy,2018,0.5183,False,0.7425,False,0.2839,False,0.4834,False,0.5934,False,0.4680,False,0.5507,False,False
+EMSR337,Flood in Western Greece,flood,Greece,2019,0.1014,False,0.6948,False,0.8934,True,0.4348,False,0.4800,False,0.4544,False,0.1398,False,False
+EMSR340,Wind Storm in the South of Austria,storm,Austria,2019,0.1398,False,0.7076,False,0.7741,False,0.4288,False,0.5823,False,0.3205,False,0.4280,False,False
+EMSR344,Forest fire in Corsica- France,fire,France,2019,0.4842,False,0.6888,False,0.7809,False,0.5354,False,0.4339,False,0.5004,False,0.6172,False,False
+EMSR358,Flood in Bosnia and Herzegovina,flood,Bosnia and Herzegovina,2019,0.2106,False,0.2796,False,0.8875,True,0.5362,False,0.7383,False,0.5644,False,0.2131,False,False
+EMSR359,Flood in the North of Italy,flood,Italy,2019,0.8968,False,0.2907,False,0.3214,False,0.7579,False,0.3922,False,0.7818,False,0.9540,True,False
+EMSR360,Forest Fire in Canary Islands- Spain,fire,Spain,2019,0.7886,False,0.5558,False,0.8508,False,0.8687,False,0.8610,False,0.8346,False,0.8397,False,False
+EMSR365,Fire in Torre de l'Espanyol- Spain,fire,Spain,2019,0.3188,False,0.4024,False,0.5797,False,0.4604,False,0.5175,False,0.5038,False,0.2387,False,False
+EMSR366,Forest fire in Mecklenburg-Western Pomerania- Germany,fire,Germany,2019,0.4740,False,0.3402,False,0.7681,False,0.5763,False,0.4365,False,0.6121,False,0.3342,False,False
+EMSR367,Wildfire in Community of Madrid- Spain,fire,Spain,2019,0.9591,True,0.7008,False,0.4885,False,0.9650,True,0.5473,False,0.9642,True,0.9753,True,False
+EMSR368,Forest Fire in Castile and Leon- Spain,fire,Spain,2019,0.3367,False,0.1756,False,0.4280,False,0.3998,False,0.4075,False,0.4024,False,0.3257,False,False
+EMSR369,Forest Fire in Evia Island- Greece,fire,Greece,2019,0.6931,False,0.5635,False,0.4936,False,0.3811,False,0.5269,False,0.5627,False,0.6189,False,False
+EMSR370,Forest fire in Sierra de Gador- Spain,fire,Spain,2019,0.7170,False,0.1654,False,0.6053,False,0.5618,False,0.4382,False,0.4902,False,0.6198,False,False
+EMSR371,Fire in Sardinia- Italy,fire,Italy,2019,0.5669,False,0.7178,False,0.4876,False,0.6897,False,0.6880,False,0.7161,False,0.6351,False,False
+EMSR372,Fire in Castelo Branco- Portugal,fire,Portugal,2019,0.4408,False,0.2055,False,0.6564,False,0.4169,False,0.4143,False,0.4271,False,0.1535,False,False
+EMSR373,Fires in Zaragoza- Spain,fire,Spain,2019,0.1151,False,0.5090,False,0.6743,False,0.5720,False,0.6692,False,0.5311,False,0.2165,False,False
+EMSR374,Fire in Sardinia- Italy,fire,Italy,2019,0.4305,False,0.7349,False,0.5354,False,0.5004,False,0.7144,False,0.5311,False,0.5038,False,False
+EMSR375,Forest fire in Segovia- Spain,fire,Spain,2019,0.6155,False,0.1535,False,0.6309,False,0.6317,False,0.3274,False,0.6240,False,0.4936,False,False
+EMSR377,Wildfire in Sardinia- Italy,fire,Italy,2019,0.3333,False,0.3581,False,0.5678,False,0.5985,False,0.7101,False,0.6377,False,0.3274,False,False
+EMSR379,Forest fire in Artenara- Spain,fire,Spain,2019,0.5567,False,0.3947,False,0.6658,False,0.6445,False,0.4143,False,0.6581,False,0.4834,False,False
+EMSR380,Forest fire in Evia Island- Greece,fire,Greece,2019,0.3154,False,0.1876,False,0.4535,False,0.2745,False,0.3018,False,0.3973,False,0.2472,False,False
+EMSR381,Forest fire in Cazadores- Spain,fire,Spain,2019,0.7562,False,0.3223,False,0.7187,False,0.8483,False,0.5806,False,0.7673,False,0.7374,False,False
+EMSR382,Forest fire in Valleseco- Gran Canaria- Spain,fire,Spain,2019,0.4953,False,0.3367,False,0.6317,False,0.3751,False,0.4433,False,0.4203,False,0.2805,False,False
+EMSR386,Forest fire in Aveiro District- Portugal,fire,Portugal,2019,0.5712,False,0.2634,False,0.6436,False,0.4442,False,0.3359,False,0.5124,False,0.2882,False,False
+EMSR388,Flood in the Southeast of Spain,flood,Spain,2019,0.7178,False,0.7110,False,0.4834,False,0.6522,False,0.5030,False,0.6675,False,0.8303,False,False
+EMSR389,Forest fire in Loutraki area- Greece,fire,Greece,2019,0.9736,True,0.9139,True,0.4876,False,0.9267,True,0.5465,False,0.8892,True,0.9693,True,False
+EMSR390,Forest fire in Zakynthos Island- Greece,fire,Greece,2019,0.8593,False,0.9352,True,0.3666,False,0.7647,False,0.6309,False,0.7229,False,0.9147,True,False
+EMSR394,Forest fire in Campania- Italy,fire,Italy,2019,0.6343,False,0.4024,False,0.6513,False,0.8951,False,0.8269,False,0.9113,True,0.8338,False,False
+EMSR395,Tropical Cyclone in Flores Island- Portugal,storm,Portugal,2019,0.2916,False,0.9991,True,0.9574,True,0.9906,True,0.9915,True,0.4015,False,0.9932,True,False
+EMSR397,Flood in Segre River Basin- Spain,flood,Spain,2019,0.7434,False,0.5490,False,0.6147,False,0.7536,False,0.5047,False,0.7553,False,0.7229,False,False
+EMSR401,Forest fire in Sardinia- Italy,fire,Italy,2019,0.8193,False,0.7246,False,0.7238,False,0.7613,False,0.7084,False,0.7724,False,0.7502,False,False
+EMSR403,Forest fire in Serbia,fire,Serbia,2019,0.6581,False,0.6837,False,0.8602,True,0.5499,False,0.4595,False,0.5618,False,0.6240,False,False
+EMSR407,Severe Flooding in Northern England,flood,United Kingdom,2019,0.1773,False,0.4092,False,0.6121,False,0.3043,False,0.5030,False,0.3240,False,0.1697,False,False
+EMSR409,Flood in the North East Italy,flood,Italy,2019,0.6522,False,0.4663,False,0.3879,False,0.4476,False,0.5661,False,0.5439,False,0.4936,False,False
+EMSR411,Flood in South East France,flood,France,2019,0.1509,False,0.4928,False,0.6078,False,0.3419,False,0.5533,False,0.2583,False,0.2072,False,False
+EMSR413,Flood in western Attika- Greece,flood,Greece,2019,0.5226,False,0.4228,False,0.7698,False,0.4569,False,0.5652,False,0.5610,False,0.4160,False,False
+EMSR414,Floods in Austria,flood,Austria,2019,0.4348,False,0.9139,True,0.6786,False,0.6803,False,0.7690,False,0.5021,False,0.7246,False,False
+EMSR416,Flood in Landes- France,flood,France,2019,0.3359,False,0.7741,False,0.4211,False,0.4544,False,0.7025,False,0.2958,False,0.4459,False,False
+EMSR417,Flood in Portugal,flood,Portugal,2019,0.5712,False,0.9020,True,0.6556,False,0.6411,False,0.7971,False,0.5490,False,0.7178,False,False
+EMSR421,Flood in Occitanie- France,flood,France,2020,0.1739,False,0.3423,False,0.5030,False,0.3708,False,0.5072,False,0.4228,False,0.1790,False,False
+EMSR422,Floods in Girona and Mediterranean coast- Spain,flood,Spain,2020,0.5823,False,0.4612,False,0.4280,False,0.4246,False,0.4382,False,0.3052,False,0.4527,False,False
+EMSR426,Forest Fire in Corsica- France,fire,France,2020,0.2114,False,0.7877,False,0.3870,False,0.4595,False,0.6667,False,0.4118,False,0.4408,False,False
+EMSR427,Flood in Vastra Gotaland- Sweden,flood,Sweden,2020,0.4595,False,0.5925,False,0.6471,False,0.4126,False,0.5038,False,0.3001,False,0.4143,False,False
+EMSR428,Forest Fire in Canary Islands- Spain,fire,Spain,2020,0.9386,True,0.7937,False,0.5976,False,0.9378,True,0.7681,False,0.8551,False,0.8764,False,False
+EMSR429,Flood in Clare- Ireland,flood,Ireland,2020,0.3870,False,0.5439,False,0.8065,False,0.5277,False,0.6837,False,0.4680,False,0.3862,False,False
+EMSR430,Forest fire in Santa Ursula (Tenerife)- Spain,fire,Spain,2020,0.8329,False,0.8551,False,0.6974,False,0.7698,False,0.9471,True,0.8934,True,0.8764,False,False
+EMSR435,Fire in Chernobyl- Ukraine,fire,Ukraine,2020,0.4203,False,0.7221,False,0.7025,False,0.5840,False,0.6155,False,0.4177,False,0.6402,False,False
+EMSR436,Fire in Podlaskie Voivodeship- Poland,fire,Poland,2020,0.4084,False,0.7332,False,0.4962,False,0.6130,False,0.5251,False,0.5277,False,0.5439,False,False
+EMSR437,Flood in South West of France,flood,France,2020,0.7962,False,0.4714,False,0.4629,False,0.7255,False,0.3282,False,0.7724,False,0.8798,False,False
+EMSR440,Fire in Plessa- Brandenburg,fire,Germany,2020,0.5132,False,0.5200,False,0.4629,False,0.5107,False,0.5703,False,0.5686,False,0.3223,False,False
+EMSR441,Flood in Lapland- Finland,flood,Finland,2020,0.5533,False,0.6027,False,0.4518,False,0.3802,False,0.4408,False,0.2379,False,0.5132,False,False
+EMSR442,Flood in Northern Norway,flood,Norway,2020,0.9855,True,0.3538,False,0.4552,False,0.9582,True,0.3154,False,0.9659,True,0.9787,True,False
+EMSR443,Fire in Algarve- Portugal,fire,Portugal,2020,0.5823,False,0.6837,False,0.2992,False,0.4348,False,0.5328,False,0.4220,False,0.5439,False,False
+EMSR444,Flood in Western Oblasts- Ukraine,flood,Ukraine,2020,0.4263,False,0.5942,False,0.5661,False,0.3879,False,0.3444,False,0.4015,False,0.5030,False,False
+EMSR445,Flood in Romania,flood,Moldova|Romania|Ukraine,2020,0.4655,False,0.6624,False,0.4638,False,0.3811,False,0.5107,False,0.4228,False,0.5729,False,False
+EMSR447,Fire in Corinthia- Greece,fire,Greece,2020,0.3521,False,0.2685,False,0.4697,False,0.1049,False,0.0938,False,0.1679,False,0.2481,False,False
+EMSR448,Forest fire in Castelo Branco- Portugal,fire,Portugal,2020,0.4612,False,0.1910,False,0.6914,False,0.5780,False,0.5959,False,0.6479,False,0.3751,False,False
+EMSR449,Wildfire in L'Aquila- Italy,fire,Italy,2020,0.5558,False,0.7093,False,0.7485,False,0.6957,False,0.7485,False,0.6104,False,0.8355,False,False
+EMSR453,Fire in Sardinia- Italy,fire,Italy,2020,0.3623,False,0.4152,False,0.6249,False,0.5465,False,0.7332,False,0.5422,False,0.3120,False,False
+EMSR454,Waste burning in Rome- Italy,fire,Italy,2020,0.2097,False,0.1390,False,0.8977,True,0.7937,False,0.8363,False,0.8636,False,0.2617,False,False
+EMSR455,Fire In Eastern Mani- Greece,fire,Greece,2020,0.4092,False,0.1748,False,0.7545,False,0.3112,False,0.3410,False,0.4109,False,0.3325,False,False
+EMSR457,Forest Fire in Almonaster La Real- Spain,fire,Spain,2020,0.6172,False,0.8559,False,0.8653,True,0.8551,False,0.9557,True,0.7945,False,0.7340,False,False
+EMSR458,Forest Fire in Cabezuela Del Valle- Spain,fire,Spain,2020,0.2992,False,0.2532,False,0.6556,False,0.4493,False,0.5183,False,0.4390,False,0.1722,False,False
+EMSR460,Flood in County Galway- Ireland,flood,Ireland,2020,0.3052,False,0.8312,False,0.6326,False,0.4638,False,0.7008,False,0.2549,False,0.5575,False,False
+EMSR462,Forest Fire in Viseu- Portugal,fire,Portugal,2020,0.5055,False,0.2711,False,0.6266,False,0.4834,False,0.6130,False,0.5090,False,0.4544,False,False
+EMSR463,Forest fire in Castelo Branco- Portugal,fire,Portugal,2020,0.5934,False,0.2558,False,0.6897,False,0.6002,False,0.6786,False,0.6292,False,0.5635,False,False
+EMSR465,Floods in Thessaly Region- Greece,flood,Greece,2020,0.6556,False,0.5243,False,0.8210,False,0.7971,False,0.6240,False,0.8210,False,0.8772,False,False
+EMSR467,Flood in Alpes-Maritimes- France,flood,France,2020,0.9403,True,0.3282,False,0.7229,False,0.8764,False,0.3299,False,0.8679,False,0.8909,False,False
+EMSR468,Flood in Piedmont region- Italy,flood,Italy,2020,0.4825,False,0.2336,False,0.3018,False,0.4032,False,0.5149,False,0.5251,False,0.2506,False,False
+EMSR471,Flood in Slovakia,flood,Slovakia,2020,0.3248,False,0.2148,False,0.5217,False,0.2123,False,0.2344,False,0.2702,False,0.1321,False,False
+EMSR480,Flood in Crete Region- Greece,flood,Greece,2020,0.1603,False,0.3453,False,0.5754,False,0.4084,False,0.5277,False,0.4544,False,0.1381,False,False
+EMSR483,Flood in Calabria- Italy,flood,Italy,2020,0.8619,False,0.4101,False,0.4876,False,0.6377,False,0.5976,False,0.6854,False,0.7869,False,False
+EMSR486,Flood in Eastern Sardinia- Italy,flood,Italy,2020,0.3819,False,0.8227,False,0.5951,False,0.5098,False,0.5823,False,0.4331,False,0.5038,False,False
+EMSR487,Flood in Emilia-Romagna Region- Italy,flood,Italy,2020,0.6053,False,0.4382,False,0.2745,False,0.4655,False,0.3427,False,0.5038,False,0.5959,False,False
+EMSR488,Flood in Lazio Region- Italy,flood,Italy,2020,0.5260,False,0.8363,False,0.4535,False,0.5277,False,0.6044,False,0.4783,False,0.5968,False,False
+EMSR492,Flood in Landes- France,flood,France,2021,0.1253,False,0.2651,False,0.5575,False,0.2413,False,0.3615,False,0.2165,False,0.2106,False,False
+EMSR496,Flood in Lazio Region- Italy,flood,Italy,2021,0.6743,False,0.8303,False,0.6922,False,0.6198,False,0.6752,False,0.6130,False,0.7187,False,False
+EMSR497,Flood in Germany,flood,Germany,2021,0.4084,False,0.5013,False,0.4868,False,0.3777,False,0.5712,False,0.3546,False,0.3794,False,False
+EMSR498,Flood in Correze department- France,flood,France,2021,0.2975,False,0.6036,False,0.5072,False,0.3419,False,0.6113,False,0.4288,False,0.2643,False,False
+EMSR501,Flood in Albania,flood,Albania,2021,0.6019,False,0.8627,False,0.8014,False,0.9420,True,0.9702,True,0.8610,False,0.6445,False,False
+EMSR502,Flood in Southern Ireland,flood,Ireland,2021,0.2984,False,0.4962,False,0.7536,False,0.3691,False,0.6846,False,0.2540,False,0.3103,False,False
+EMSR508,Forest fire in Piedmont region- Italy,fire,Italy,2021,0.4246,False,0.7187,False,0.6368,False,0.5013,False,0.5004,False,0.3725,False,0.4143,False,False
+EMSR510,Fire in Peloponnese and Attika Regions- Greece,fire,Greece,2021,0.5115,False,0.4587,False,0.3171,False,0.3990,False,0.0750,False,0.4390,False,0.4885,False,False
+EMSR511,Flood in Lapland- Finland,flood,Finland,2021,0.9275,True,0.3512,False,0.2413,False,0.6309,False,0.1228,False,0.6914,False,0.8781,False,False
+EMSR512,Forest fire in Arico Tenerife- Spain,fire,Spain,2021,0.4996,False,0.5678,False,0.4825,False,0.3700,False,0.4459,False,0.2916,False,0.4254,False,False
+EMSR515,Fire in Cyprus,fire,Cyprus,2021,0.9122,False,0.9403,True,0.8193,False,0.9122,True,0.7587,False,0.8798,False,0.9574,True,False
+EMSR516,Wildfire in Kephalonia- Greece,fire,Greece,2021,0.6880,False,0.8269,False,0.1756,False,0.4109,False,0.5456,False,0.4928,False,0.7400,False,False
+EMSR517,Flood in Western Germany,flood,Germany,2021,0.3214,False,0.2634,False,0.2916,False,0.1466,False,0.2805,False,0.1569,False,0.0980,False,False
+EMSR518,Flood in Belgium,flood,Belgium|Netherlands,2021,0.1338,False,0.3819,False,0.2677,False,0.1219,False,0.2558,False,0.1074,False,0.1185,False,False
+EMSR520,Flood in Netherlands,flood,Netherlands,2021,0.2592,False,0.3043,False,0.5328,False,0.3299,False,0.4757,False,0.3410,False,0.2038,False,False
+EMSR521,Fire in Samos Island- Greece,fire,Greece,2021,0.3947,False,0.7434,False,0.1560,False,0.4518,False,0.5916,False,0.2762,False,0.5729,False,False
+EMSR522,"Fires in Castilla La Mancha, Spain",fire,Spain,2021,0.2745,False,0.3836,False,0.3828,False,0.3205,False,0.2540,False,0.3811,False,0.3001,False,False
+EMSR523,Fire in Sardegna region- Italy,fire,Italy,2021,0.5882,False,0.1969,False,0.7485,False,0.8968,True,0.9233,True,0.9113,True,0.4902,False,True
+EMSR524,Forest and bog fire in Latvia,fire,Latvia,2021,0.4408,False,0.3657,False,0.7647,False,0.3598,False,0.4075,False,0.3402,False,0.2506,False,False
+EMSR525,Fire in Aigialeia Municipality- Western Greece,fire,Greece,2021,0.2660,False,0.7170,False,0.2771,False,0.2754,False,0.4373,False,0.3700,False,0.3666,False,False
+EMSR526,Fire in Rhodes island- North Aegean District- Greece,fire,Greece,2021,0.5524,False,0.9344,True,0.3240,False,0.5541,False,0.6897,False,0.4109,False,0.7067,False,False
+EMSR527,Wildfires in Greece,fire,Greece,2021,0.7698,False,0.4646,False,0.3078,False,0.6249,False,0.4041,False,0.6505,False,0.7835,False,False
+EMSR528,Forest fire in Ancient Olympia Municipality- Western Greece Region- Greece,fire,Greece,2021,0.4962,False,0.2771,False,0.6164,False,0.4706,False,0.4493,False,0.5047,False,0.4834,False,False
+EMSR530,Wildfire in Fokida- Greece,fire,Greece,2021,0.2097,False,0.3512,False,0.3495,False,0.1995,False,0.3794,False,0.2847,False,0.1483,False,False
+EMSR531,Wildfire in East Mani- Greece,fire,Greece,2021,0.6351,False,0.3853,False,0.5678,False,0.5260,False,0.4075,False,0.5848,False,0.5550,False,False
+EMSR532,Wildfire in Diabolitsi- Greece,fire,Greece,2021,0.3947,False,0.6215,False,0.5899,False,0.3768,False,0.5286,False,0.4194,False,0.3018,False,False
+EMSR534,Fire in Calabria- Italy,fire,Italy,2021,0.5823,False,0.4919,False,0.8065,False,0.5891,False,0.4356,False,0.6130,False,0.5516,False,False
+EMSR535,Wildfires in Albania,fire,Albania,2021,0.7460,False,0.4041,False,0.5021,False,0.6309,False,0.2165,False,0.6641,False,0.6539,False,False
+EMSR537,Fire in Valencia province- Spain,fire,Spain,2021,0.5345,False,0.5431,False,0.2992,False,0.5311,False,0.2336,False,0.6019,False,0.5575,False,False
+EMSR538,Fire in Castilla y Leon- Spain,fire,Spain,2021,0.6709,False,0.0853,False,0.2455,False,0.3794,False,0.1790,False,0.4970,False,0.6087,False,False
+EMSR539,Fire in Algarve- Portugal,fire,Portugal,2021,0.4996,False,0.6053,False,0.3223,False,0.5362,False,0.6394,False,0.5635,False,0.6095,False,False
+EMSR540,Fire in Western Attica- Greece,fire,Greece,2021,0.6249,False,0.8670,False,0.3913,False,0.6155,False,0.6539,False,0.5976,False,0.7263,False,False
+EMSR541,Fire in Var- France,fire,France,2021,0.7681,False,0.3632,False,0.7016,False,0.8346,False,0.6658,False,0.8806,True,0.6309,False,False
+EMSR542,Forest fire in Lavrio- Eastern Attica- Greece,fire,Greece,2021,0.6488,False,0.6752,False,0.2720,False,0.4714,False,0.4663,False,0.4663,False,0.6232,False,False
+EMSR543,Fire in La Palma- Canary Islands- Spain,fire,Spain,2021,0.6488,False,0.7366,False,0.4484,False,0.6854,False,0.7528,False,0.5695,False,0.7332,False,False
+EMSR544,Wildfires in Galicia- Spain,fire,Spain,2021,0.6147,False,0.2864,False,0.7332,False,0.6641,False,0.5720,False,0.6675,False,0.5592,False,False
+EMSR545,Wildfire in Andalusia- Spain,fire,Spain,2021,0.6607,False,0.8124,False,0.7826,False,0.8355,False,0.8713,False,0.7758,False,0.5558,False,False
+EMSR547,Wildfire in Karpathos- Greece,fire,Greece,2021,0.6087,False,0.9565,True,0.3640,False,0.6701,False,0.7306,False,0.5149,False,0.7945,False,False
+EMSR548,Flood in Eastern Sicily- Italy,flood,Italy,2021,0.4203,False,0.3299,False,0.4314,False,0.5064,False,0.6795,False,0.5729,False,0.4689,False,False
+EMSR549,Forest fire in Hirschwang- Austria,fire,Austria,2021,0.6113,False,0.4945,False,0.4339,False,0.6215,False,0.6564,False,0.6684,False,0.6633,False,False
+EMSR552,Windstorm in Norway,storm,Norway,2021,0.8244,False,0.5013,False,0.7280,False,0.8073,False,0.3325,False,0.8031,False,0.8585,False,False
+EMSR555,Flood in the Ebro river basin- Spain,flood,Spain,2021,0.3444,False,0.5345,False,0.5806,False,0.2242,False,0.4075,False,0.2020,False,0.2327,False,False
+EMSR557,Floods in Norway,flood,Norway,2022,0.1799,False,0.8892,True,0.5166,False,0.3214,False,0.5985,False,0.2174,False,0.4032,False,False
+EMSR569,Flood in Valencian Community- Spain,flood,Spain,2022,0.3086,False,0.4203,False,0.4629,False,0.2302,False,0.3214,False,0.2114,False,0.3231,False,False
+EMSR572,Flood in Bosnia and Herzegovina,flood,Bosnia and Herzegovina,2022,0.2285,False,0.4476,False,0.5567,False,0.2336,False,0.6275,False,0.2967,False,0.1509,False,False
+EMSR573,Wildfire in Prosna- Poland,fire,Poland,2022,0.2114,False,0.5217,False,0.7298,False,0.5925,False,0.7084,False,0.6019,False,0.3240,False,False
+EMSR575,Storm in Paderborn- Germany,storm,Germany,2022,0.2421,False,0.4663,False,0.9650,True,0.7400,False,0.8363,False,0.8423,False,0.1662,False,False
+EMSR576,Fire in Mount Hymettus- Greece,fire,Greece,2022,0.4706,False,0.2191,False,0.4399,False,0.1091,False,0.2217,False,0.3018,False,0.4135,False,False
+EMSR578,Forest Fire in Catalonia,fire,Spain,2022,0.4169,False,0.6650,False,0.3512,False,0.4186,False,0.5090,False,0.4160,False,0.3487,False,False
+EMSR579,Wildfire in Navarra- Spain,fire,Spain,2022,0.5396,False,0.2924,False,0.4211,False,0.3240,False,0.2575,False,0.3691,False,0.4774,False,False
+EMSR580,Forest Fire in Sierra Culebra- Spain,fire,Spain,2022,0.7894,False,0.2677,False,0.4663,False,0.7801,False,0.6607,False,0.7621,False,0.8235,False,False
+EMSR581,Forest Fire in Zaragoza- Spain,fire,Spain,2022,0.2660,False,0.4450,False,0.2882,False,0.3274,False,0.5405,False,0.3811,False,0.2941,False,False
+EMSR582,Wildfire in Brandenburg-Deutschland,fire,Germany,2022,0.3828,False,0.3257,False,0.7246,False,0.5132,False,0.5644,False,0.6078,False,0.2805,False,False
+EMSR583,Wildfire in Aragon- Spain,fire,Spain,2022,0.7204,False,0.5047,False,0.3086,False,0.6368,False,0.4024,False,0.6633,False,0.6624,False,False
+EMSR587,Wildfire in Portes- Greece,fire,Greece,2022,0.4467,False,0.6999,False,0.3444,False,0.3240,False,0.2762,False,0.3504,False,0.4740,False,False
+EMSR588,Wildfire in Itea- Greece,fire,Greece,2022,0.1756,False,0.4493,False,0.7050,False,0.2319,False,0.4766,False,0.2208,False,0.2958,False,False
+EMSR589,Wildfire in Ourém- Portugal,fire,Portugal,2022,0.5558,False,0.4910,False,0.7067,False,0.4177,False,0.4237,False,0.4893,False,0.5678,False,False
+EMSR590,Wildfire in Las Hurdes-Sierra de Francia- Spain,fire,Spain,2022,0.5763,False,0.1134,False,0.7809,False,0.7434,False,0.8866,False,0.8201,False,0.5550,False,False
+EMSR591,Wildfire in Zaton- Croatia,fire,Croatia,2022,0.4970,False,0.3069,False,0.5754,False,0.5328,False,0.4595,False,0.5251,False,0.3794,False,False
+EMSR592,Forest fires in South West- Gironde and Landes- France,fire,France,2022,0.5482,False,0.7920,False,0.4032,False,0.4518,False,0.5533,False,0.4928,False,0.6368,False,False
+EMSR593,Forest Fire in South Crete- Greece,fire,Greece,2022,0.1927,False,0.6377,False,0.3760,False,0.2217,False,0.4169,False,0.1978,False,0.3214,False,False
+EMSR594,Forest Fire in North Peloponnese- Greece,fire,Greece,2022,0.5158,False,0.4851,False,0.2617,False,0.1765,False,0.2711,False,0.3103,False,0.5328,False,False
+EMSR595,Forest fire in Samos Island- Greece,fire,Greece,2022,0.8448,False,0.8295,False,0.3512,False,0.7579,False,0.6326,False,0.6914,False,0.9344,True,False
+EMSR596,Fire in Murça- Vila Real- Portugal,fire,Portugal,2022,0.4160,False,0.4143,False,0.2822,False,0.3265,False,0.3819,False,0.3223,False,0.3393,False,False
+EMSR597,Wildfire in Aragon- Spain,fire,Spain,2022,0.4092,False,0.4228,False,0.2421,False,0.3939,False,0.4876,False,0.4322,False,0.3205,False,False
+EMSR598,Wildfire in Athens- Greece,fire,Greece,2022,0.1219,False,0.6138,False,0.3291,False,0.1458,False,0.5064,False,0.1773,False,0.2882,False,False
+EMSR599,Wildfire in Galicia- Spain,fire,Spain,2022,0.4459,False,0.6539,False,0.6104,False,0.3214,False,0.4297,False,0.3845,False,0.3487,False,False
+EMSR600,Fire in Tuscany- Italy,fire,Italy,2022,0.6854,False,0.4228,False,0.5217,False,0.5993,False,0.6462,False,0.6505,False,0.5439,False,False
+EMSR601,Fire in Friuli-Venezia Giulia- Italy,fire,Italy,2022,0.3154,False,0.2361,False,0.8184,False,0.5124,False,0.7298,False,0.6087,False,0.2225,False,False
+EMSR602,Wildfires in Castilla y Leon- Spain,fire,Spain,2022,0.6598,False,0.2421,False,0.4706,False,0.5124,False,0.2694,False,0.5541,False,0.6368,False,False
+EMSR603,Fire in Navafria- Castilla y Leon- Spain,fire,Spain,2022,0.5064,False,0.2285,False,0.2353,False,0.5124,False,0.3223,False,0.5516,False,0.4825,False,False
+EMSR604,Forest fire in South Western Slovenia,fire,Slovenia,2022,0.2890,False,0.4936,False,0.4493,False,0.2967,False,0.2941,False,0.2899,False,0.2344,False,False
+EMSR605,Wildfire in Dadia National Park,fire,Greece,2022,0.4135,False,0.4962,False,0.5226,False,0.3188,False,0.3589,False,0.4066,False,0.2694,False,False
+EMSR606,Forest fire in Republic of North Macedonia,fire,North Macedonia,2022,0.4518,False,0.7016,False,0.4484,False,0.4638,False,0.4280,False,0.5149,False,0.7451,False,False
+EMSR607,Forest fire in Lesvos- Greece,fire,Greece,2022,0.2464,False,0.6036,False,0.4416,False,0.3180,False,0.5439,False,0.3555,False,0.3274,False,False
+EMSR608,Wildfire in Krestena- Greece,fire,Greece,2022,0.3129,False,0.4143,False,0.3137,False,0.2268,False,0.4416,False,0.2847,False,0.3734,False,False
+EMSR609,Wildfire in Portugal,fire,Portugal,2022,0.1151,False,0.5934,False,0.3291,False,0.4442,False,0.6530,False,0.3393,False,0.2839,False,False
+EMSR610,Wildfire in Saxony- Germany,fire,Czechia|Germany,2022,0.7826,False,0.5840,False,0.6292,False,0.7042,False,0.4714,False,0.7280,False,0.7187,False,False
+EMSR611,Wildfire in Brandenburg- Germany,fire,Germany,2022,0.7715,False,0.2293,False,0.6402,False,0.6513,False,0.3683,False,0.7170,False,0.7801,False,False
+EMSR613,Forest Fire in Tenerife- Canary Islands- Spain,fire,Spain,2022,0.3751,False,0.4859,False,0.5516,False,0.4774,False,0.5635,False,0.4297,False,0.5090,False,False
+EMSR614,Wild Fire in Vila Real- Portugal,fire,Portugal,2022,0.3674,False,0.3546,False,0.2933,False,0.4092,False,0.5567,False,0.3939,False,0.3512,False,False
+EMSR615,Wildfire in Berlin Grunewald Forest,fire,Germany,2022,0.6411,False,0.2737,False,0.5277,False,0.5610,False,0.5720,False,0.6462,False,0.3419,False,False
+EMSR616,Fire in Montenegro and Bosnia and Herzegovina,fire,Bosnia and Herzegovina|Montenegro,2022,0.3171,False,0.4800,False,0.8278,False,0.4493,False,0.6505,False,0.5234,False,0.2481,False,False
+EMSR617,Wildfire in Junta de Castilla Y Leon- Spain,fire,Spain,2022,0.4280,False,0.6385,False,0.0980,False,0.3410,False,0.3615,False,0.2234,False,0.2950,False,False
+EMSR618,Wildfire in Covilhã- Portugal,fire,Portugal,2022,0.5575,False,0.2293,False,0.6147,False,0.7442,False,0.7161,False,0.7536,False,0.4663,False,False
+EMSR619,Forest fires in South West- Gironde and Landes- France,fire,France,2022,0.5541,False,0.8338,False,0.7792,False,0.8738,False,0.9608,True,0.8517,False,0.5763,False,False
+EMSR620,Wildfire in Castilla y Leon- Spain,fire,Spain,2022,0.2899,False,0.6147,False,0.1560,False,0.2259,False,0.4604,False,0.2754,False,0.4041,False,False
+EMSR621,Wildfire in Municipality of Koper- Slovenia,fire,Slovenia,2022,0.3069,False,0.2293,False,0.6829,False,0.3035,False,0.5064,False,0.3990,False,0.2242,False,False
+EMSR623,Fire in Anon del Moncayo- Zaragoza- Spain,fire,Spain,2022,0.4118,False,0.2975,False,0.2754,False,0.3436,False,0.2839,False,0.3964,False,0.2941,False,False
+EMSR624,Forest Fire in Thassos Island - Greece,fire,Greece,2022,0.3743,False,0.3964,False,0.2404,False,0.2796,False,0.1799,False,0.3009,False,0.3768,False,False
+EMSR625,Wildfire  in the Valencian Community- Spain,fire,Spain,2022,0.5431,False,0.3521,False,0.8406,False,0.7460,False,0.9361,True,0.8014,False,0.5951,False,False
+EMSR627,Wildfire in Orkeny- Hungary,fire,Hungary,2022,0.2583,False,0.3299,False,0.5874,False,0.4331,False,0.6087,False,0.4203,False,0.2148,False,False
+EMSR628,Forest fire in Samarda - Vila Real- Portugal,fire,Portugal,2022,0.3768,False,0.1509,False,0.2481,False,0.3504,False,0.2882,False,0.3350,False,0.1697,False,False
+EMSR632,Forest fires in Los Guajares- Andalucia- Spain,fire,Spain,2022,0.6198,False,0.7127,False,0.1824,False,0.5524,False,0.5746,False,0.5234,False,0.6002,False,False
+EMSR633,Wildfire in Saumos- Gironde- France,fire,France,2022,0.4919,False,0.2293,False,0.3811,False,0.2540,False,0.4109,False,0.3828,False,0.2199,False,False
+EMSR634,Flood in Marche and Umbria Regions- Italy,flood,Italy,2022,0.5277,False,0.6624,False,0.4152,False,0.5030,False,0.5959,False,0.5183,False,0.3598,False,False
+EMSR638,Wildfire in Papikio Mountain- Greece,fire,Bulgaria|Greece,2022,0.4953,False,0.4646,False,0.7093,False,0.4143,False,0.4578,False,0.4450,False,0.4297,False,False
+EMSR640,Flood in Scotland- United Kingdom,flood,United Kingdom,2022,0.1654,False,0.3512,False,0.7195,False,0.3564,False,0.6931,False,0.4126,False,0.2506,False,False
+EMSR642,Storm in Emilia Romagna- Italy,storm,Italy,2022,0.8610,False,0.6462,False,0.3725,False,0.6854,False,0.7127,False,0.7153,False,0.8303,False,False
+EMSR644,Ice Jam and Flood in Aizkraukles and Jekabpils- Latvia,flood,Latvia,2023,0.3419,False,0.5401,False,0.8321,False,0.4680,False,0.5192,False,0.4237,False,0.3581,False,False
+EMSR646,Flood in Kosovo*,flood,Kosovo*,2023,0.8261,False,0.5209,False,0.6991,False,0.7110,False,0.3794,False,0.7161,False,0.8406,False,False
+EMSR649,Flood in Sicily- Italy,flood,Italy,2023,0.8355,False,0.8133,False,0.4962,False,0.7698,False,0.6837,False,0.7221,False,0.8926,False,False
+EMSR656,"Fire in Castellon and Teruel provinces, Spain",fire,Spain,2023,0.8252,False,0.4484,False,0.1049,False,0.5780,False,0.0989,False,0.5959,False,0.7766,False,False
+EMSR657,"Flood in Daugava River valley, Latvia",flood,Latvia,2023,0.5541,False,0.4356,False,0.4953,False,0.2685,False,0.3581,False,0.2805,False,0.2592,False,False
+EMSR659,"Flood in Emilia-Romagna, Italy",flood,Italy,2023,0.6257,False,0.4834,False,0.1586,False,0.2583,False,0.1245,False,0.3197,False,0.4697,False,False
+EMSR660,"Forest fire in Ulricehamn region, Sweden",fire,Sweden,2023,0.3896,False,0.3299,False,0.6709,False,0.4561,False,0.3325,False,0.3640,False,0.3240,False,False
+EMSR664,Flood in Italy,flood,Italy,2023,0.8875,False,0.2396,False,0.3623,False,0.5737,False,0.4518,False,0.6590,False,0.7928,False,False
+EMSR665,Flood in Bosnia and Herzegovina,flood,Bosnia and Herzegovina,2023,0.3061,False,0.6547,False,0.4535,False,0.2950,False,0.5064,False,0.1858,False,0.4697,False,False
+EMSR667,"Wildfire in Caceres, Spain",fire,Spain,2023,0.4655,False,0.5107,False,0.6684,False,0.7144,False,0.8875,False,0.7425,False,0.5934,False,False
+EMSR668,Flood in Norway,flood,Norway,2023,0.1901,False,0.4007,False,0.6181,False,0.3419,False,0.3529,False,0.2634,False,0.1858,False,False
+EMSR669,Wildfire in Germany,fire,Germany,2023,0.6999,False,0.1620,False,0.2438,False,0.5388,False,0.5737,False,0.6044,False,0.7127,False,False
+EMSR670,Wildfire in eastern Germany,fire,Germany,2023,0.5166,False,0.3026,False,0.2276,False,0.4783,False,0.5772,False,0.5558,False,0.4365,False,False
+EMSR671,"Wildfire in La Palma, Spain",fire,Spain,2023,0.8252,False,0.8883,True,0.5260,False,0.8142,False,0.9378,True,0.8082,False,0.8338,False,False
+EMSR672,"Wildfire in Attica, Greece",fire,Greece,2023,0.3845,False,0.5627,False,0.2438,False,0.2353,False,0.4774,False,0.1986,False,0.3887,False,False
+EMSR673,"Wildfire in western Attica, Greece",fire,Greece,2023,0.6701,False,0.6812,False,0.3717,False,0.5098,False,0.6999,False,0.5439,False,0.6147,False,False
+EMSR674,"Wildfire in Eastern Peloponnese Region, Greece",fire,Greece,2023,0.6326,False,0.5141,False,0.3683,False,0.3768,False,0.2975,False,0.4996,False,0.5183,False,False
+EMSR675,"Wildfire on Rhodes island, Greece",fire,Greece,2023,0.5456,False,0.3845,False,0.1125,False,0.3981,False,0.1108,False,0.4118,False,0.3887,False,False
+EMSR676,"Wildfire in Aigio, Peloponnese, Greece",fire,Greece,2023,0.3734,False,0.6667,False,0.2344,False,0.1287,False,0.1876,False,0.1910,False,0.4246,False,False
+EMSR677,"Wildfire in Corfu, Greece",fire,Greece,2023,0.4356,False,0.5209,False,0.1799,False,0.3282,False,0.2038,False,0.3768,False,0.3862,False,False
+EMSR678,"Wildfire in Euboea Prefecture, Greece",fire,Greece,2023,0.3939,False,0.6462,False,0.2003,False,0.2481,False,0.3384,False,0.2762,False,0.4211,False,False
+EMSR679,"Wildfire in Thessaly region, Greece",fire,Greece,2023,0.4288,False,0.4774,False,0.2933,False,0.3649,False,0.2583,False,0.4126,False,0.5064,False,False
+EMSR680,Flood in Slovenia,flood,Slovenia,2023,0.5772,False,0.5857,False,0.5737,False,0.6871,False,0.4979,False,0.6709,False,0.8627,False,False
+EMSR681,Wildfire in Portugal,fire,Portugal,2023,0.4757,False,0.3777,False,0.2464,False,0.4058,False,0.4859,False,0.4510,False,0.4152,False,False
+EMSR682,"Wildfire in Portbou, Spain",fire,Spain,2023,0.4842,False,0.5686,False,0.3555,False,0.4552,False,0.5192,False,0.4544,False,0.5652,False,False
+EMSR683,Flood in Norway,flood,Norway,2023,0.1424,False,0.5951,False,0.4118,False,0.1586,False,0.3930,False,0.1799,False,0.3564,False,False
+EMSR684,Flood in Sweden,flood,Sweden,2023,0.5789,False,0.4987,False,0.0759,False,0.3427,False,0.2916,False,0.3001,False,0.6786,False,False
+EMSR685,"Fire in Tenerife, Spain",fire,Spain,2023,0.5908,False,0.1807,False,0.3043,False,0.3930,False,0.3367,False,0.4663,False,0.4510,False,False
+EMSR686,"Wildfire in East Macedonia, Greece",fire,Greece,2023,0.7749,False,0.3052,False,0.7059,False,0.7246,False,0.4749,False,0.7255,False,0.8278,False,False
+EMSR687,"Wildfire in Sterea Ellada Region, Greece",fire,Greece,2023,0.7485,False,0.5396,False,0.2276,False,0.6044,False,0.1995,False,0.6351,False,0.7340,False,False
+EMSR688,"Wildfire in Euboea Island, Greece",fire,Greece,2023,0.6760,False,0.8457,False,0.4552,False,0.5737,False,0.3478,False,0.6078,False,0.7323,False,False
+EMSR689,"Wildfire in Rodopi, Greece",fire,Greece,2023,0.5925,False,0.2992,False,0.4126,False,0.2285,False,0.0733,False,0.3384,False,0.4305,False,False
+EMSR690,"Wildfire in North Attica, Greece",fire,Greece,2023,0.3529,False,0.7050,False,0.8832,True,0.5669,False,0.8048,False,0.4987,False,0.4220,False,False
+EMSR692,Flood in Greece,flood,Greece,2023,0.8431,False,0.7442,False,0.5780,False,0.8363,False,0.7911,False,0.7681,False,0.8994,False,False
+EMSR693,"Flood in Burgas, Bulgaria",flood,Bulgaria,2023,0.7630,False,0.7954,False,0.9020,True,0.8645,False,0.8355,False,0.8662,False,0.7263,False,False
+EMSR694,Flood in Spain,flood,Spain,2023,0.8286,False,0.3615,False,0.7928,False,0.9147,True,0.6539,False,0.8636,False,0.9250,True,True
+EMSR697,"Flood in Thessaly and Sterea Ellada regions, Greece",flood,Greece,2023,0.6189,False,0.7511,False,0.3836,False,0.6863,False,0.6249,False,0.6462,False,0.8073,False,False
+EMSR701,"Flood in Schleswig Holstein region, Germany",flood,Germany,2023,0.5951,False,0.6735,False,0.2805,False,0.5192,False,0.6121,False,0.4587,False,0.6581,False,False
+EMSR704,"Wildfire in Valencia region, Spain",fire,Spain,2023,0.1799,False,0.7460,False,0.1986,False,0.2097,False,0.4791,False,0.2344,False,0.4842,False,False
+EMSR705,"Flood in Tuscany region, Italy",flood,Italy,2023,0.2413,False,0.2643,False,0.2600,False,0.1824,False,0.1159,False,0.2038,False,0.2890,False,False
+EMSR706,Flood in northern France,flood,France,2023,0.5993,False,0.7374,False,0.3112,False,0.5277,False,0.6547,False,0.1535,False,0.7400,False,False
+EMSR708,Flood in Belgium,flood,Belgium,2023,0.3410,False,0.4757,False,0.2702,False,0.1944,False,0.3913,False,0.1628,False,0.2745,False,False
+EMSR710,Flood in Romania,flood,Romania,2023,0.2217,False,0.4237,False,0.4885,False,0.1569,False,0.2762,False,0.2080,False,0.2711,False,False
+EMSR711,Flood in southwestern France,flood,France,2023,0.2106,False,0.4876,False,0.1577,False,0.2796,False,0.5141,False,0.2558,False,0.2626,False,False
+EMSR712,"Flood in Lower Saxony region, Germany",flood,Germany,2023,0.7553,False,0.5345,False,0.1858,False,0.5780,False,0.5959,False,0.6095,False,0.5959,False,False
+EMSR713,"Flood in Saarland region,  Germany",flood,Germany,2024,0.7707,False,0.6760,False,0.5951,False,0.6309,False,0.5814,False,0.6215,False,0.6078,False,False
+EMSR714,Tropical Cyclone BELAL-24 in Réunion Island,storm,France,2024,0.1586,False,0.7579,False,0.8926,True,0.6351,False,0.7272,False,0.3546,False,0.5328,False,False
+EMSR718,Flood in Ireland,flood,Ireland,2024,0.4876,False,0.5013,False,0.8218,False,0.4962,False,0.5320,False,0.4842,False,0.3751,False,False
+EMSR719,"Wildfire in Tàrbena, Alicante, Spain",fire,Spain,2024,0.6726,False,0.6078,False,0.5362,False,0.6223,False,0.7545,False,0.6377,False,0.5226,False,False
+EMSR721,"Flood in Lombardy, Italy",flood,Italy,2024,0.3265,False,0.5038,False,0.2916,False,0.1449,False,0.3973,False,0.1841,False,0.4476,False,False
+EMSR722,"Flood in Saarland region, Germany",flood,Germany,2024,0.2711,False,0.2063,False,0.1083,False,0.1049,False,0.1270,False,0.1603,False,0.1253,False,False
+EMSR725,Flood in Sweden,flood,Sweden,2024,0.4408,False,0.4962,False,0.6283,False,0.6036,False,0.5030,False,0.4271,False,0.5260,False,False
+EMSR728,Flood in Germany,flood,Germany,2024,0.6300,False,0.4280,False,0.3598,False,0.3299,False,0.3990,False,0.4305,False,0.4979,False,False
+EMSR729,Wildfire in Greece,fire,Greece,2024,0.7221,False,0.4211,False,0.2310,False,0.4135,False,0.2182,False,0.5422,False,0.6257,False,False
+EMSR730,"Wildfire in Latas, Greece",fire,Greece,2024,0.7485,False,0.2361,False,0.2472,False,0.5840,False,0.2370,False,0.6181,False,0.6309,False,False
+EMSR731,"Wildfire in Alpochori, Greece",fire,Greece,2024,0.7570,False,0.5217,False,0.2788,False,0.2975,False,0.1159,False,0.4314,False,0.4484,False,False
+EMSR732,"Windstorm in Lorraine, France",storm,France,2024,0.7741,False,0.4851,False,0.5610,False,0.3069,False,0.4501,False,0.2907,False,0.4757,False,False
+EMSR733,"Wildfire in Attica, Greece",fire,Greece,2024,0.2396,False,0.5047,False,0.2754,False,0.1705,False,0.4680,False,0.1969,False,0.3478,False,False
+EMSR735,"Wildfire in Kos, Greece",fire,Greece,2024,0.3521,False,0.6931,False,0.2796,False,0.4373,False,0.5865,False,0.1910,False,0.5303,False,False
+EMSR736,"Wildfire in Gjirokastra and Vlora, Albania",fire,Albania,2024,0.5499,False,0.6513,False,0.3666,False,0.5090,False,0.2634,False,0.5013,False,0.5925,False,False
+EMSR737,"Wildfire in Korinthia, Greece",fire,Greece,2024,0.2089,False,0.4024,False,0.2592,False,0.0742,False,0.0929,False,0.0938,False,0.1978,False,False
+EMSR738,Wildfire in Bulgaria,fire,Bulgaria,2024,0.9386,True,0.3794,False,0.6113,False,0.8593,False,0.2072,False,0.8542,False,0.9113,True,False
+EMSR739,Wildfires in Slovenia,fire,Slovenia,2024,0.4339,False,0.8124,False,0.4706,False,0.4126,False,0.5507,False,0.3086,False,0.5763,False,False
+EMSR740,"Wildfire in the Slavyanka Mountain, Bulgaria and Greece",fire,Bulgaria,2024,0.1270,False,0.6556,False,0.5882,False,0.2472,False,0.4953,False,0.2481,False,0.3589,False,False
+EMSR742,Storm in Latvia,storm,Latvia,2024,0.4723,False,0.7962,False,0.5891,False,0.4501,False,0.6078,False,0.3546,False,0.4757,False,False
+EMSR743,"Wildfire in Central Greece, Greece",fire,Greece,2024,0.1338,False,0.5951,False,0.0486,False,0.1509,False,0.3725,False,0.1390,False,0.2421,False,False
+EMSR744,"Wildfire in Evia Island, Central Greece, Greece",fire,Greece,2024,0.1927,False,0.4246,False,0.0810,False,0.1705,False,0.2276,False,0.2873,False,0.1748,False,False
+EMSR745,"Wildfire in Crete, Greece",fire,Greece,2024,0.9003,False,0.9403,True,0.1390,False,0.7093,False,0.4825,False,0.6309,False,0.8636,False,False
+EMSR746,"Wildfire in Attica region, Greece",fire,Greece,2024,0.6095,False,0.1535,False,0.0639,False,0.3981,False,0.0997,False,0.4314,False,0.5081,False,False
+EMSR747,"Wildfire in Central Macedonia region, Greece",fire,Greece,2024,0.2984,False,0.6257,False,0.1628,False,0.1364,False,0.4629,False,0.1040,False,0.4109,False,False
+EMSR748,"Wildfire in Central Madeira, Portugal",fire,Portugal,2024,0.8772,False,0.4118,False,0.7894,False,0.8960,True,0.8389,False,0.9062,True,0.8875,False,False
+EMSR749,"Wildfire in Kavala, Greece",fire,Greece,2024,0.2276,False,0.5695,False,0.3939,False,0.2600,False,0.5345,False,0.1697,False,0.4356,False,False
+EMSR752,"Wildfires in Saxony-Anhalt, Germany",fire,Germany,2024,0.2302,False,0.3879,False,0.3214,False,0.3487,False,0.4160,False,0.3700,False,0.1867,False,False
+EMSR755,"Flood in Brandenbourg, Germany",flood,Germany,2024,0.1782,False,0.3836,False,0.0673,False,0.0861,False,0.2080,False,0.1466,False,0.1279,False,False
+EMSR756,Flood in South West Poland,flood,Czechia|Poland,2024,0.5038,False,0.3163,False,0.0656,False,0.1245,False,0.3760,False,0.2217,False,0.1952,False,False
+EMSR757,"Flood in March, Morava Basins, Slovakia",flood,Slovakia,2024,0.4587,False,0.7084,False,0.0912,False,0.4365,False,0.4544,False,0.4697,False,0.5516,False,False
+EMSR758,"Flood in Galati and Vaslui counties, Romania",flood,Romania,2024,0.9241,True,0.5797,False,0.7357,False,0.8201,False,0.7707,False,0.8303,False,0.8764,False,False
+EMSR759,"Flood on the Danube in Hungary, Austria, and Slovakia",flood,Austria|Hungary|Slovakia,2024,0.4152,False,0.6445,False,0.3035,False,0.2830,False,0.2950,False,0.2882,False,0.3350,False,False
+EMSR760,Wildfire in Portugal,fire,Portugal,2024,0.5047,False,0.5652,False,0.4126,False,0.3700,False,0.2864,False,0.3487,False,0.5550,False,False
+EMSR761,"Flood in Dresden, Germany",flood,Germany,2024,0.1134,False,0.2038,False,0.1390,False,0.0759,False,0.3581,False,0.1628,False,0.0853,False,False
+EMSR762,"Flood in Emilia-Romagna, Italy",flood,Italy,2024,0.5311,False,0.2711,False,0.1373,False,0.1006,False,0.1040,False,0.1338,False,0.3018,False,False
+EMSR763,Flood in Germany,flood,Germany,2024,0.1969,False,0.3470,False,0.2984,False,0.2379,False,0.3905,False,0.2310,False,0.4766,False,False
+EMSR764,"Flood in Lower Austria, Austria",flood,Austria,2024,0.3265,False,0.3393,False,0.4851,False,0.1194,False,0.2020,False,0.1586,False,0.1722,False,False
+EMSR766,Flood in Croatia,flood,Croatia,2024,0.8738,False,0.1492,False,0.1850,False,0.8056,False,0.5993,False,0.8005,False,0.8636,False,False
+EMSR767,"Wildfire in Corinthia, Greece",fire,Greece,2024,0.9113,False,0.4629,False,0.0384,False,0.6795,False,0.1995,False,0.6701,False,0.8645,False,False
+EMSR768,Flood in Croatia and Slovenia,flood,Croatia|Slovenia,2024,0.2779,False,0.4569,False,0.3589,False,0.2489,False,0.3504,False,0.2029,False,0.3538,False,False
+EMSR769,"Wildfire in Geraki, Greece",fire,Greece,2024,0.9540,True,0.3819,False,0.1543,False,0.7826,False,0.3683,False,0.7877,False,0.9463,True,False
+EMSR770,Flood in Bosnia and Herzegovina,flood,Bosnia and Herzegovina,2024,0.2839,False,0.6053,False,0.2336,False,0.5601,False,0.3811,False,0.4578,False,0.7698,False,False
+EMSR771,"Flood in Emilia- Romagna, Italy",flood,Italy,2024,0.1415,False,0.2523,False,0.1014,False,0.1586,False,0.3299,False,0.2438,False,0.0571,False,False
+EMSR773,"Flood in Valencia Region, Spain",flood,Spain,2024,0.5541,False,0.1279,False,0.2114,False,0.1543,False,0.1219,False,0.2029,False,0.2396,False,False
+EMSR775,Flood in Norway,flood,Norway,2024,0.7280,False,0.8977,True,0.1662,False,0.4868,False,0.5840,False,0.4996,False,0.6760,False,False
+EMSR783,"Flood in Scotland, United Kingdom",flood,United Kingdom,2024,0.2975,False,0.6709,False,0.3862,False,0.2455,False,0.4510,False,0.2293,False,0.3359,False,False
+EMSR784,"Wildfire in New Caledonia, France",fire,France,2025,0.4339,False,0.5217,False,0.3589,False,0.5814,False,0.6846,False,0.5234,False,0.5311,False,False
+EMSR786,Storm in Ireland,storm,Ireland,2025,0.3478,False,0.9139,True,0.5729,False,0.6718,False,0.7101,False,0.3154,False,0.8465,False,False
+EMSR787,Storm in United Kingdom,storm,United Kingdom,2025,0.2566,False,0.9625,True,0.5584,False,0.6820,False,0.7246,False,0.3785,False,0.8900,False,False
+EMSR788,"Flood in Ille-et-Vilaine, France",flood,France,2025,0.4203,False,0.4945,False,0.6257,False,0.4450,False,0.5243,False,0.4552,False,0.4092,False,False
+EMSR790,"Storm in La Reunion, France",storm,France,2025,0.1168,False,0.4970,False,0.8653,True,0.3760,False,0.5644,False,0.3205,False,0.1654,False,False
+EMSR792,"Flood in Valencia, Spain",flood,Spain,2025,0.7408,False,0.5456,False,0.2310,False,0.4442,False,0.1867,False,0.3367,False,0.4314,False,False
+EMSR794,"Flood in Madrid, Toledo and Guadalajara Provinces, Spain",flood,Spain,2025,0.3922,False,0.3248,False,0.6871,False,0.5814,False,0.5166,False,0.5405,False,0.2413,False,False
+EMSR795,Flood in Italy,flood,Italy,2025,0.3146,False,0.3052,False,0.2822,False,0.3564,False,0.4433,False,0.4450,False,0.3802,False,False
+EMSR797,Flood in northern Bosnia-Herzegovina,flood,Bosnia and Herzegovina,2025,0.1824,False,0.4825,False,0.0810,False,0.0972,False,0.4032,False,0.1867,False,0.1918,False,False
+EMSR800,Flood in Lombardy - Italy,flood,Italy,2025,0.9642,True,0.1765,False,0.2302,False,0.8218,False,0.2498,False,0.8363,False,0.9335,True,False
+EMSR801,Wildfire in Poland,fire,Poland,2025,0.1679,False,0.3001,False,0.4595,False,0.4731,False,0.4322,False,0.4501,False,0.2745,False,False
+EMSR802,Flood in Romania,flood,Romania,2025,0.8824,False,0.5763,False,0.2455,False,0.6164,False,0.3384,False,0.6479,False,0.8397,False,False
+EMSR804,Wildfires in western Germany,fire,Germany,2025,0.5635,False,0.2430,False,0.4723,False,0.3666,False,0.2344,False,0.4322,False,0.3751,False,False
+EMSR806,Wildfires on Chios Island Greece,fire,Greece,2025,0.6360,False,0.7204,False,0.3129,False,0.4928,False,0.4876,False,0.5055,False,0.6564,False,False
+EMSR807,Wildfire in Greece,fire,Greece,2025,0.6547,False,0.3751,False,0.1662,False,0.4015,False,0.1347,False,0.5038,False,0.5345,False,False
+EMSR808,"Storm in Gironde Coast, France",storm,France,2025,0.4066,False,0.2779,False,0.7272,False,0.3887,False,0.3427,False,0.4101,False,0.3052,False,False
+EMSR809,"Wildfire in Crete, Greece",fire,Greece,2025,0.5013,False,0.6769,False,0.2089,False,0.4442,False,0.5661,False,0.3453,False,0.5627,False,False
+EMSR810,"Wildfire in Saxony, Germany",fire,Germany,2025,0.4075,False,0.2421,False,0.3001,False,0.3700,False,0.1373,False,0.4629,False,0.3333,False,False
+EMSR812,"Wildfire in Pauls, Spain",fire,Spain,2025,0.2327,False,0.4450,False,0.3581,False,0.1952,False,0.1569,False,0.2404,False,0.1782,False,False
+EMSR815,"Wildfire in Peloponnese, Greece",fire,Greece,2025,0.2140,False,0.6880,False,0.2182,False,0.0426,False,0.2558,False,0.0844,False,0.2575,False,False
+EMSR816,Wildfire in Albania,fire,Albania,2025,0.3947,False,0.6010,False,0.7775,False,0.3504,False,0.3598,False,0.4203,False,0.3001,False,False
+EMSR817,Wildfires in Castilla y Leon Spain,fire,Spain,2025,0.4186,False,0.2916,False,0.2592,False,0.4049,False,0.1748,False,0.4356,False,0.3504,False,False
+EMSR818,"Wildfire in Kythira Island, Greece",fire,Greece,2025,0.4160,False,0.7613,False,0.3001,False,0.5797,False,0.6718,False,0.3998,False,0.8474,False,False
+EMSR819,"Wildfire in Evia Island, Greece",fire,Greece,2025,0.1603,False,0.6053,False,0.1253,False,0.0350,False,0.1032,False,0.0963,False,0.2344,False,False
+EMSR820,"Wildfire in East Attica, Greece",fire,Greece,2025,0.4996,False,0.5448,False,0.1765,False,0.2123,False,0.1483,False,0.2796,False,0.4842,False,False
+EMSR821,"Wildfire in Peloponnese, Greece",fire,Greece,2025,0.3095,False,0.5695,False,0.1023,False,0.1390,False,0.1236,False,0.1901,False,0.3487,False,False
+EMSR822,Wildfire in Bulgaria and Republic of Serbia,fire,Bulgaria,2025,0.6939,False,0.1347,False,0.5806,False,0.6172,False,0.2540,False,0.6539,False,0.6138,False,False
+EMSR823,"Wildfire in Crete Island, Greece",fire,Greece,2025,0.4203,False,0.3674,False,0.2344,False,0.2293,False,0.2643,False,0.3299,False,0.3649,False,False
+EMSR824,Wildfire in Portugal,fire,Portugal,2025,0.7238,False,0.2575,False,0.6854,False,0.5371,False,0.2472,False,0.5550,False,0.5652,False,False
+EMSR825,"Wildfire in Central Macedonia, Greece",fire,Greece,2025,0.3538,False,0.6803,False,0.2234,False,0.1014,False,0.2336,False,0.1338,False,0.3095,False,False
+EMSR826,Wildfire in Spain,fire,Spain,2025,0.4501,False,0.6036,False,0.3922,False,0.5379,False,0.3683,False,0.5780,False,0.5610,False,False
+EMSR828,"Wildfire in Attica, Greece",fire,Greece,2025,0.1645,False,0.8841,True,0.1995,False,0.3640,False,0.5729,False,0.1083,False,0.5874,False,False
+EMSR829,"Wildfire in Western Greece, Greece",fire,Greece,2025,0.4092,False,0.2685,False,0.0972,False,0.2003,False,0.1228,False,0.2361,False,0.3095,False,False
+EMSR830,"Wildfire in Campania, Italy",fire,Italy,2025,0.3777,False,0.6002,False,0.7067,False,0.1782,False,0.3930,False,0.1833,False,0.2975,False,False
+EMSR831,"Wildfire in Beiras e Serra da Estrela, Portugal",fire,Portugal,2025,0.9284,True,0.5362,False,0.3069,False,0.7332,False,0.5652,False,0.7553,False,0.8738,False,False
+EMSR832,"Wildfires in Zakynthos island, Greece.",fire,Greece,2025,0.2387,False,0.9633,True,0.1125,False,0.4263,False,0.6249,False,0.1858,False,0.7545,False,False
+EMSR833,"Wildfires in Western Greece region, Greece",fire,Greece,2025,0.3674,False,0.5823,False,0.1040,False,0.1304,False,0.1142,False,0.1535,False,0.3205,False,False
+EMSR834,"Wildfire in Chios, Greece",fire,Greece,2025,0.4194,False,0.9727,True,0.3180,False,0.5848,False,0.6905,False,0.2157,False,0.8082,False,False
+EMSR835,"Wildfire in Ipeiros, Greece",fire,Greece,2025,0.2191,False,0.6036,False,0.3086,False,0.0844,False,0.2106,False,0.1194,False,0.1944,False,False
+EMSR836,Wildfires in Montenegro,fire,Montenegro,2025,0.4143,False,0.7502,False,0.5567,False,0.4211,False,0.4842,False,0.4254,False,0.3794,False,False
+EMSR837,Wildfires in West Spain,fire,Spain,2025,0.9437,True,0.2438,False,0.1219,False,0.6820,False,0.2191,False,0.6991,False,0.9105,True,False
+EMSR841,"Flood in Vasternorrland County, Sweden",flood,Sweden,2025,0.5158,False,0.2131,False,0.2293,False,0.1492,False,0.1918,False,0.1424,False,0.3342,False,False
+EMSR842,Wildfire in Spain and Portugal,fire,Portugal|Spain,2025,0.2157,False,0.2165,False,0.3981,False,0.3717,False,0.3538,False,0.4211,False,0.2992,False,False
+EMSR843,Flood in Italy,flood,Italy,2025,0.3453,False,0.6326,False,0.1876,False,0.3188,False,0.4442,False,0.2702,False,0.5848,False,False
+EMSR849,Storm Claudia in Ireland,storm,Ireland,2025,0.1407,False,0.3870,False,0.5831,False,0.3342,False,0.6505,False,0.3564,False,0.1611,False,False
+EMSR850,Flood in  Albania,flood,Albania,2025,0.3359,False,0.5243,False,0.3197,False,0.1270,False,0.3828,False,0.2020,False,0.2344,False,False
