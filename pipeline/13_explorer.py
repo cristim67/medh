@@ -217,7 +217,7 @@ HTML = r"""<!doctype html>
   #help { color:var(--mute); font-size:13px; margin:6px 0 0; }
   #count { font-weight:600; }
   /* panoul evenimentului: sertar peste pagină, cu derulare proprie */
-  #detail { position:fixed; top:0; right:0; height:100vh; width:min(600px,94vw); overflow-y:auto; z-index:10;
+  #detail { position:fixed; top:0; right:0; height:100vh; width:min(500px,94vw); overflow-y:auto; z-index:10;
             background:var(--card); border-left:1px solid var(--line); padding:14px 16px 24px;
             box-shadow:-8px 0 24px rgba(0,0,0,.12); transform:translateX(105%); transition:transform .2s ease; }
   #detail.open { transform:none; }
