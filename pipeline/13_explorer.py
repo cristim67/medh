@@ -3,7 +3,7 @@
 Un punct = un eveniment EMS. Filtre: perioadă (ani), obiect (tip, țară, căutare), sursă (spațiul PCA: toate /
 imagine / meteo / text), grup (k-means c = 2 sau 3, anomalii top 5%). Click pe punct → evenimentul real
 (text, valori, link către pagina Copernicus EMS). Pe axe: componente PCA, cu ce crește spre fiecare capăt (trăsături și cuvinte), sau mărimi măsurate, în
-unitățile lor. Vederi gata făcute pentru tipul evenimentului, vreme, hectare vs. oameni și anomalii.
+unitățile lor. Grafice pregătite pentru tipul evenimentului, vreme, hectare vs. oameni și anomalii.
 
 Valorile EM-DAT nu intră în pagină (licența nu permite redistribuirea).
 
@@ -204,7 +204,7 @@ HTML = r"""<!doctype html>
 <header>
   <h1>Ce spune textul și nu spune satelitul — exploratorul evenimentelor</h1>
   <p>391 de activări Copernicus EMS (Europa, 2017–2025). Un punct = un eveniment; punctele apropiate sunt evenimente
-     asemănătoare. Alege o vedere gata făcută, apoi click pe un punct pentru raportul și valorile lui. MEDE · U19 · Miloiu Cristi ·
+     asemănătoare. Alege un grafic pregătit, apoi click pe un punct pentru raportul și valorile lui. MEDE · U19 · Miloiu Cristi ·
      <a href="https://github.com/cristim67/medh">cod și date</a></p>
 </header>
 <main>
@@ -235,7 +235,7 @@ HTML = r"""<!doctype html>
     <button id="reset">Resetează filtrele</button>
   </section>
   <section>
-    <div><b>Vederi gata făcute:</b></div>
+    <div><b>Grafice pregătite:</b></div>
     <div id="views"></div>
     <p id="help"></p>
     <div style="margin-top:6px"><span id="count"></span> evenimente afișate; restul rămân în gri.</div>
@@ -290,7 +290,7 @@ const VIEWS = [
   { name: "Ce fel de eveniment", space: "toate", ax: "pc:0", ay: "pc:1", color: "tip",
     help: "Toate sursele la un loc. Pe orizontală, incendiile (cald, uscat, cer senin) stau în stânga, iar inundațiile și furtunile (ploaie) în dreapta: tipul evenimentului se vede fără să fie dat ca intrare." },
   { name: "Vremea: ploaie și temperatură", space: "toate", ax: "raw:ploaie în zilele evenimentului (mm)", ay: "raw:temperatura maximă (°C)", color: "tip",
-    help: "Două mărimi măsurate, în unitățile lor. E vederea cea mai ușor de citit: fiecare punct e un eveniment, așezat după câtă ploaie a căzut și cât de cald a fost." },
+    help: "Două mărimi măsurate, în unitățile lor. E graficul cel mai ușor de citit: fiecare punct e un eveniment, așezat după câtă ploaie a căzut și cât de cald a fost." },
 ];
 if (D.ph) VIEWS.push({ name: "Hectare (imagine) și oameni (text)", space: "toate", ax: "pc:" + D.ph[0], ay: "pc:" + D.ph[1], color: "tip",
     help: "Răspunsul la întrebarea proiectului. Orizontala e o axă făcută aproape doar din imagine și urmărește suprafața afectată; verticala e o axă făcută mai ales din text și urmărește numărul de persoane afectate." });
@@ -303,7 +303,7 @@ function view(n) {
 }
 function mark(n) {
   document.querySelectorAll("#views button").forEach((b, i) => b.classList.toggle("on", i === n));
-  $("help").textContent = n === null ? "Vedere proprie: punctele apropiate sunt evenimente asemănătoare pe axele alese." : VIEWS[n].help;
+  $("help").textContent = n === null ? "Grafic propriu: punctele apropiate sunt evenimente asemănătoare pe axele alese." : VIEWS[n].help;
 }
 function setGroups() {
   const S = D.spaces[$("space").value], part = $("color").value === "g3" ? "n3" : "n2";
