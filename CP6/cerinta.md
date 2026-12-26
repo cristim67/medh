@@ -1,0 +1,1 @@
+CP6_<cod>.pdf: articolul scurt în format conference paper (4 pagini, template IEEE), cu cel puțin o figură și un tabel de rezultate. În aceeași săptămână primiți articolul unui coleg și încărcați review-ul REV_<cod coleg>.pdf (contribuție, puncte tari, 3 probleme, recomandare). Versiunea revizuită se prezintă la examen.

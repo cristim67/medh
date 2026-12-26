@@ -1,0 +1,345 @@
+% Compilare: tectonic CP6/articol/CP6_U19.tex --outdir CP6
+% Cifrele vin din reports/*.md (pașii 08–12 din pipeline); figura din reports/figures/central.png.
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage[romanian]{babel}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../reports/figures/}}
+
+\begin{document}
+
+\title{Ce spune textul și nu spune satelitul: magnitudinea dezastrelor în rapoartele Copernicus EMS și în imaginile Sentinel}
+
+\author{\IEEEauthorblockN{Student: ing. Cristi Miloiu \qquad Coordonator: prof. ing. Daniela Faur}
+\IEEEauthorblockA{Master IISC, anul II --- Metode de explorare a datelor heterogene (unitatea U19)\\
+Cod și date: \url{https://github.com/cristim67/medh} \quad Explorator: \url{https://cristim67.github.io/medh/}}}
+
+\maketitle
+
+\begin{abstract}
+Un dezastru activat în Copernicus Emergency Management Service (EMS) este descris de un raport text și este
+observat de sateliții Sentinel. Întrebăm ce informație despre magnitudine poartă fiecare sursă și nu o poartă
+cealaltă. Aliniem, pe 391 de evenimente din Europa (2017--2025), textul raportului, semnătura bi-temporală
+Sentinel-1/2 și vremea ERA5-Land, și explorăm spațiul comun cu PCA ponderat pe surse, cu validare pe an
+nevăzut. Găsim trei lucruri. (1) Tipul evenimentului, care nu este dat ca intrare, apare ca structură
+dominantă doar din combinarea surselor: două grupuri k-means îl regăsesc cu ARI 0,83 [0,76; 0,89], față de cel
+mult 0,60 cu o singură sursă. (2) În interiorul acestei structuri, o axă de imagine urmărește suprafața
+afectată ($\rho$ 0,46) și nu spune nimic despre persoanele afectate, iar o axă de text urmărește, mai slab, persoanele afectate ($\rho$ 0,29 [0,02; 0,50]) și este legată slab și negativ de suprafață. (3) Două rezultate negative: autoencoderul nu bate PCA pe nicio sursă, iar incertitudinea lexicală
+a raportului nu anticipează dezacordul dintre text și imagine. Rezultatul (1) depinde de metodă (k-means pe
+axe ponderate după varianță), iar hectarele din imagine nu se pot despărți de mărimea zonei cartate.
+\end{abstract}
+
+\begin{IEEEkeywords}
+date eterogene, dezastre, Copernicus EMS, Sentinel-1, Sentinel-2, embeddings de text, PCA, ablație pe surse
+\end{IEEEkeywords}
+
+\section{Introducere}
+Analistul care evaluează rapid pagubele unui dezastru are două feluri de dovezi: ce s-a scris despre
+eveniment și ce se vede din satelit. Lucrările care le pun alături arată că ele nu spun același lucru despre
+pagube~\cite{crisismmd}, dar cele mai multe folosesc fie doar imaginea, pentru delimitarea
+inundațiilor~\cite{sen1floods11,mmflood,kurosiwo} sau a zonelor arse~\cite{cabuar}, fie perechi text--imagine
+pentru clasificare și întrebări--răspuns~\cite{monitrs}. Trecerea de la harta satelitară la magnitudine
+(oameni, clădiri, km$^2$) se face de regulă prin straturi de expunere~\cite{worldfloods2}, nu prin text; magnitudinea estimată din text a fost comparată cu o măsură fizică la cutremure~\cite{ma3m}.
+
+Lucrarea de față este o explorare, nu un model de predicție. Întrebarea este: \emph{pentru evenimentele
+activate în Copernicus EMS în Europa, ce informație despre magnitudine poartă textul raportului și nu o poartă
+imaginea Sentinel bi-temporală, și invers?} Inițial, întrebarea avea și o a doua parte --- dacă dezacordul
+dintre surse este anticipat de incertitudinea textului --- la care răspunsul este negativ (Secțiunea~IV-D).
+
+Contribuția este concretă: (i) un set aliniat de 391 de evenimente cu text, imagine și vreme, cu pâlnia de
+acoperire raportată; (ii) o ablație pe surse care arată ce structură apare doar din combinare, cu un control
+în care alinierea este stricată intenționat; (iii) o interpretare a axelor care desparte „hectarele” de
+„oameni”, cu limitele ei.
+
+\section{Date și aliniere}
+\textbf{Unitatea de analiză} este o activare EMS de tip \emph{rapid mapping} (un rând = un eveniment).
+Am selectat activările din Europa geografică, 2017--2025, din categoriile incendiu, inundație și furtună:
+411 activări.
+
+\textbf{Surse.} \emph{Text}: descrierea activării din Copernicus EMS~\cite{ems}. \emph{Imagine}: Sentinel-1
+GRD (IW) și Sentinel-2 SR, compozit median înainte ($t_0-60\ldots-10$ zile) și după ($t_0+2\ldots+30$ zile),
+redus pe zona de interes (AOI) în Google Earth Engine. \emph{Vreme}: ERA5-Land (0,1°), cu un buffer de 5~km.
+\emph{Referințe de magnitudine}, care nu intră în matricea de trăsături: suprafața cartată de EMS (ha),
+persoanele afectate din EM-DAT~\cite{emdat} și aria AOI.
+
+\begin{table}[t]
+\caption{Sursele și acoperirea lor în nucleul de 391 de evenimente.}
+\label{tab:surse}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Sursă & Rezoluție & $d$ & $n$ \\
+\midrule
+Text: raportul EMS & un text / eveniment & 1029 & 391 \\
+Imagine: Sentinel-1 GRD & 10 m, 6--12 zile & 4 & 391 \\
+Imagine: Sentinel-2 SR & 10--20 m, 5 zile & 10 & 196 \\
+Vreme: ERA5-Land & 0,1°, zilnic / orar & 4 & 391 \\
+\midrule
+Ref.: suprafața EMS (ha) & poligoane cartate & -- & 370 \\
+Ref.: EM-DAT afectați & țară & -- & 122 \\
+Ref.: aria AOI (km$^2$) & poligon & -- & 391 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Aliniere.} Cheia spațială este uniunea AOI-urilor activării; cheia temporală este $t_0$ (momentul
+evenimentului, acolo unde EMS îl dă, altfel data activării; întârzierea mediană între ele este de o zi).
+EM-DAT se potrivește prin codul GLIDE sau, în lipsa lui, prin țară, tip și fereastră de timp, deci la nivel
+de țară. Pâlnia: 411 activări $\rightarrow$ 406 cu text $\rightarrow$ 397 cu AOI $\rightarrow$ 394 cu
+Sentinel-1 $\rightarrow$ \textbf{391 în nucleu} (text + S1 + ERA5): 235 de incendii, 135 de inundații, 21 de
+furtuni. Sentinel-2 fără nori există doar la 196 dintre ele, iar lipsa nu este aleatoare: claritatea scade cu
+ploaia ($\rho$ între $-0{,}53$ și $-0{,}69$), deci lipsește tocmai la inundații. De aceea Sentinel-1 este
+imaginea principală, iar lipsa S2 se imputează cu mediana din antrenare plus un indicator. Suprafața EMS
+există la 370 de evenimente, EM-DAT „afectați” la 122 (Tabelul~\ref{tab:surse}).
+
+\textbf{Goluri de declarat.} Între 2022 și 2024 a zburat un singur satelit Sentinel-1, deci revizitarea în
+Europa a fost de circa 12 zile. ERA5-Land este grosier față de AOI-urile mici. EM-DAT acoperă slab
+incendiile (doar pe cele cu victime sau pagube mari). Raportul EMS dă rar cifre: o suprafață apare la 57 din
+235 de incendii și la o singură inundație.
+
+\section{Metodă}
+\textbf{Matricea X} are $391 \times 1047$ coloane: 14 de imagine ($\Delta$VV, $\Delta$VH, dNDVI, dNBR, dMNDWI,
+fracții și arii de pixeli schimbați, claritate S2), 4 de vreme (ploaia evenimentului, ploaia antecedentă,
+temperatura maximă, vântul maxim) și 1029 de text (5 câmpuri extrase cu expresii regulate --- suprafață,
+persoane, decese menționate, indicator, lungime --- și embedding-ul dens BGE-M3~\cite{bgem3}, 1024 de
+dimensiuni). Ariile și ploile sunt logaritmate, apoi totul este standardizat. Tipul evenimentului \emph{nu}
+este în X.
+
+\textbf{Ponderarea surselor.} Fără ponderare, imaginea face 80\% din primele trei componente; cu inerție
+egală pe bloc, vremea face 73\% din prima. Am folosit ponderarea din analiza factorială
+multiplă: fiecare bloc se împarte la rădăcina primei sale valori proprii.
+
+\textbf{Protocol.} Baseline-ul este PCA. Validarea este \emph{leave-one-year-out} (9 ani): imputarea,
+scalarea, ponderarea și PCA se potrivesc pe opt ani, iar anul rămas este doar proiectat. Numărul de
+componente vine din analiza paralelă Horn: 11 pe toate sursele (5 pe imagine, 2 pe vreme, 45 pe
+text). Metoda neliniară comparată este un autoencoder (MLP $d \rightarrow 64 \rightarrow k \rightarrow 64
+\rightarrow d$, 5 semințe), plus kernel PCA, UMAP și CCA între imagine și text~\cite{dcca}.
+
+\textbf{Structuri.} Grupări k-means în spațiul PCA, pe fiecare sursă, pe toate și fără câte una. Raportăm
+indicele Rand ajustat (ARI) între grupare și tipul evenimentului, cu interval de 95\% din 100 de
+reeșantionări bootstrap în care tot lanțul este refăcut, și separat pe ani nevăzuți. Anomaliile sunt consensul
+dintre Isolation Forest, LOF și eroarea de reconstrucție (primele 5\%, adică 20 de evenimente).
+
+\textbf{Interpretare.} Ponderea unei surse într-o axă este suma pătratelor încărcărilor pe coloanele ei.
+Legătura unei axe cu magnitudinea este corelația Spearman între scorurile pe an nevăzut și referință, cu
+interval bootstrap.
+
+\section{Rezultate}
+
+\subsection{Reprezentarea: PCA rămâne de bătut}
+\begin{table}[t]
+\caption{Reprezentări pe anul de test (media pe 9 ani). Var. = varianța reconstruită; Trust. =
+\emph{trustworthiness}@10; Dist. = $\rho$ între distanțele din X și din spațiul redus; Tip = acuratețea kNN
+pe tipul evenimentului; Supr. = $\rho$ Ridge cu suprafața EMS.}
+\label{tab:rep}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Reprezentare & Var. & Trust. & Dist. & Tip & Supr. \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Toate sursele, $k = 11$}} \\
+PCA (baseline) & \textbf{0,52} & \textbf{0,97} & \textbf{0,96} & 0,92 & \textbf{0,61} \\
+Autoencoder & 0,22 & 0,90 & 0,73 & 0,94 & 0,42 \\
+Kernel PCA & 0,49 & 0,93 & 0,80 & 0,92 & 0,49 \\
+UMAP & -- & 0,87 & 0,56 & 0,93 & 0,35 \\
+CCA imagine--text & -- & 0,86 & 0,67 & 0,91 & 0,55 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{PCA pe o singură sursă}} \\
+imagine, $k = 5$ & 0,82 & 0,98 & 0,96 & 0,79 & 0,64 \\
+vreme, $k = 2$ & 0,80 & 0,94 & 0,94 & 0,86 & 0,13 \\
+text, $k = 45$ & 0,59 & 0,97 & 0,95 & 0,94 & 0,29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pe anul de test, PCA pe toate sursele reconstruiește 0,52 [0,49; 0,55] din varianță, cu
+\emph{trustworthiness} 0,97; autoencoderul ajunge la 0,22 și 0,90 (Tabelul~\ref{tab:rep}). Pierderea este cea mai mare acolo unde
+$d \approx 1000$ și $n \approx 350$ (pe text: 0,18 față de 0,59), iar vecinătățile lui se schimbă între
+semințe (Jaccard 0,58). Kernel PCA este aproape egal cu PCA (0,49), deci structura este aproape liniară.
+UMAP păstrează tipul, dar pierde distanțele globale ($\rho$ 0,56 față de 0,96). Restul analizei se face
+în spațiul PCA.
+
+Partea de jos a Tabelului~\ref{tab:rep} arată deja asimetria dintre surse: textul singur dă cel mai bine
+tipul (0,94) și slab suprafața (0,29), iar imaginea invers (0,79 și 0,64). Legătura dintre surse este în
+mare parte tipul evenimentului: coeficientul RV ajustat între imagine și text este 0,24 pe tot setul, dar cel
+mult 0,07 în interiorul unui tip; prima corelație canonică imagine--text pe ani nevăzuți este 0,82 pe tot
+setul și 0,65 la incendii. În interiorul unui tip, textul și imaginea sunt aproape independente --- acolo
+poate exista informație complementară.
+
+\subsection{Ce apare doar din combinarea surselor}
+\begin{table}[t]
+\caption{Două grupuri k-means față de tipul evenimentului (ARI; 1 = identic, 0 = întâmplare). Plafonul
+pentru trei tipuri în două grupuri este 0,93. La control, intervalul este peste 20 de permutări.}
+\label{tab:ari}
+\centering
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Spațiu & $k$ & Bootstrap [IC 95\%] & An nevăzut [IC 95\%] \\
+\midrule
+doar imagine & 5 & 0,24 [$-$0,02; 0,34] & 0,32 [0,16; 0,48] \\
+doar vreme & 2 & 0,60 [0,55; 0,66] & 0,60 [0,47; 0,73] \\
+doar text & 45 & 0,18 [$-$0,05; 0,91] & 0,01 [$-$0,06; 0,08] \\
+\textbf{toate sursele} & 11 & \textbf{0,83 [0,76; 0,89]} & 0,82 [0,76; 0,87] \\
+\midrule
+fără imagine & 6 & 0,89 [0,85; 0,93] & 0,90 [0,83; 0,96] \\
+fără vreme & 9 & 0,78 [0,32; 0,87] & 0,79 [0,68; 0,90] \\
+fără text & 5 & 0,48 [0,38; 0,59] & 0,49 [0,37; 0,61] \\
+control: text permutat & 11 & 0,49 [0,45; 0,52] & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{structures.png}
+\caption{Stânga: ARI între două grupuri k-means și tipul evenimentului, pe o sursă, pe toate și fără câte una
+(bare: bootstrap cu IC 95\%; romburi: ani nevăzuți). Mijloc: stabilitatea grupărilor la bootstrap, pentru
+două și trei grupuri. Dreapta: stabilitatea listei de anomalii.}
+\label{fig:struct}
+\end{figure*}
+
+Tabelul~\ref{tab:ari} și Fig.~\ref{fig:struct} arată că nicio sursă nu separă singură incendiile de inundații și furtuni. Prima
+tăietură a fiecăreia este altceva: imaginea împarte evenimentele după cât de senin a fost Sentinel-2, vremea
+după ploaie și temperatură (și pune 26 de incendii lângă inundații), iar textul separă 76 de rapoarte care
+dau cifre de 315 care nu dau --- stilul raportului, nu evenimentul. Pe toate sursele, cele două grupuri sunt
+229 de incendii + 6 alte evenimente și 130 de inundații + 20 de furtuni + 6 incendii. Intervalul 0,76--0,89
+nu se atinge cu al celei mai bune surse singure (0,55--0,66), iar rezultatul se păstrează pe ani nevăzuți
+(0,82; anul 2025 singur: 0,77).
+
+Ablația arată de unde vine structura: din text și vreme. Fără text, ARI scade la 0,48; fără imagine crește
+la 0,89. Dacă textul este permutat între evenimente (aceleași coloane, dar textul nu mai aparține
+evenimentului), ARI scade la 0,49, cât dă varianta fără text. Câștigul vine deci din faptul că sursele
+descriu același eveniment, nu din numărul de coloane. Alt număr de grupuri nu ajută o singură sursă: cel mai
+bun ARI peste $c = 2\ldots8$ este 0,27 pe imagine, 0,61 pe vreme și 0,60 pe text.
+
+Un al treilea grup pe toate sursele (73 de evenimente) este grupul „rapoarte cu cifre” al textului (Jaccard
+0,96), deci combinarea nu aduce nimic nou dincolo de tip. În interiorul unui tip nu sunt grupuri
+(\emph{silhouette} $\leq 0{,}17$ la incendii și $\leq 0{,}23$ la inundații): magnitudinea este un gradient,
+nu clase.
+
+\subsection{Hectarele stau în imagine, oamenii în text}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{central.png}
+\caption{Stânga: evenimentele în planul axei de imagine PC4 și al axei de text PC6 (scoruri pe an nevăzut;
+mărimea punctului = suprafața EMS; cerc negru = sfertul cu cei mai mulți afectați din EM-DAT). Mijloc:
+ponderea fiecărei surse în fiecare axă. Dreapta: corelația Spearman a fiecărei axe cu suprafața EMS și cu
+persoanele afectate din EM-DAT, cu interval de 95\%.}
+\label{fig:central}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Magnitudinea pe axele PCA ($\rho$ Spearman pe scoruri de an nevăzut, [IC 95\%]). „Img.” și „Text”
+sunt ponderile surselor în axă. La EM-DAT, intervalul este bootstrap pe dezastre (69), nu pe evenimente.}
+\label{tab:axe}
+\centering
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Axa & Img. / Text & Suprafața EMS & EM-DAT afectați & Aria AOI \\
+ & & ($n = 370$) & ($n = 122$) & ($n = 391$) \\
+\midrule
+PC1 & 0,28 / 0,39 & $-$0,14 [$-$0,22; $-$0,03] & $-$0,33 [$-$0,53; 0,01] & 0,49 \\
+PC4 & 0,87 / 0,11 & \textbf{0,46 [0,38; 0,55]} & 0,05 [$-$0,19; 0,29] & 0,41 \\
+PC6 & 0,29 / 0,68 & $-$0,19 [$-$0,30; $-$0,09] & \textbf{0,29 [0,02; 0,50]} & $-$0,13 \\
+PC10 & 0,61 / 0,23 & $-$0,39 [$-$0,47; $-$0,30] & 0,02 [$-$0,18; 0,21] & $-$0,39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cele 11 componente rețin 0,55 din varianță. PC1 (16\%) este tipul evenimentului ($\eta^2 = 0{,}80$) și este
+făcută din toate trei sursele (imagine 0,28, vreme 0,33, text 0,39). Magnitudinea stă pe axe mai mici
+(Tabelul~\ref{tab:axe}, Fig.~\ref{fig:central}). PC4 este aproape numai imagine (87\%: km$^2$ arși, inundați,
+cu apă nouă) și urmărește suprafața cartată ($\rho$ 0,46; la incendii 0,64 [0,54; 0,70]), dar nu spune nimic
+despre persoanele afectate (0,05). PC6 este în principal text (68\%: lungimea raportului, persoane
+menționate, cuvinte ca \emph{evacuated}, \emph{residents}) și urmărește persoanele afectate ($\rho$ 0,29; la
+incendii 0,32, la inundații 0,26), fiind legată negativ de suprafață ($-0{,}19$).
+
+Aceeași concluzie iese și supervizat, pe tip de eveniment. Cu regresie Ridge pe ani nevăzuți, textul adaugă
+peste fracțiile din imagine $+0{,}12$ [0,03; 0,22] la incendii și $+0{,}23$ [0,08; 0,38] la inundații în
+$\rho$ cu suprafața EMS. Pentru persoanele afectate, textul singur dă 0,38 [0,21; 0,53], iar imaginea 0,12.
+
+Textul nu este mut despre hectare: atunci când raportul dă o cifră, ea se potrivește cu suprafața cartată
+($\rho$ 0,83, $n = 55$ de incendii). Dar o dă rar, iar la inundații aproape niciodată.
+
+\subsection{Rezultate negative și anomalii}
+Incertitudinea lexicală a raportului (frecvența unor cuvinte ca \emph{about}, \emph{estimated}, \emph{may})
+nu anticipează dezacordul dintre magnitudinea estimată din text și cea din imagine: $\rho = -0{,}06$
+($p = 0{,}27$). A doua parte a întrebării inițiale are deci răspuns negativ.
+
+Dintre cele 20 de anomalii, 12 sunt inundații; lista este moderat stabilă (Jaccard 0,63 [0,39; 0,86]) și doar
+trei se văd numai din combinarea surselor. Șapte par artefacte de imagine (abaterea principală este pe
+indicele celuilalt tip: apă la un incendiu), iar restul sunt evenimente extreme reale, de exemplu incendiile
+din Portugalia din octombrie 2017 (EMSR250).
+
+\section{Limite}
+\textbf{Depinde de metodă.} Tipul apare ca grup doar cu k-means pe axe ponderate după varianță. Cu un model
+de mixturi gaussiene, combinarea (0,59 [0,00; 0,84]) nu bate vremea singură (0,64); cu axele PCA
+standardizate, k-means cade de la 0,82 la $-0{,}04$. Tipul stă pe axele cu varianță mare.
+
+\textbf{Supervizat, tipul se află din text.} Raportul numește tipul (\emph{flood}, \emph{wildfire}), iar un
+clasificator kNN pe text îl găsește cu 0,94 (Tabelul~\ref{tab:rep}). Tipul lipsește din X doar ca etichetă.
+Afirmația din Tabelul~\ref{tab:ari} este despre structura nesupervizată dominantă, nu despre ce se poate
+prezice.
+
+\textbf{Axele au fost alese după ce au fost văzute.} PC4 și PC6 sunt două din 11 axe, comparate cu două
+referințe, fără corecție pentru comparații multiple. Le susțin scorurile pe ani nevăzuți și rezultatul
+supervizat din Secțiunea~IV-C, dar stabilitatea axelor scade după PC4 (0,76 la PC6), deci PC6 se citește cu
+prudență.
+
+\textbf{Hectarele sunt și mărimea zonei cartate.} PC4 și PC10 sunt la fel de legate de aria AOI ca de
+suprafața cartată, iar aria AOI singură prezice suprafața EMS cu $\rho$ 0,76 la incendii. Cu aceste date nu
+le putem despărți.
+
+\textbf{Circularitate.} Suprafața EMS este delimitată chiar pe imagini satelitare, iar raportul este scris
+adesea după ce ele au fost văzute; etichetele EMS pot fi ele însele zgomotoase~\cite{kurosiwo}. După 2023,
+referința EMS își schimbă proveniența, iar legătura cu ea nu este stabilă în timp ($\rho$ 0,69 antrenând pe
+2017--2021, 0,35 invers).
+
+\textbf{Legătura cu oamenii este slabă.} EM-DAT este potrivit la nivel de țară, deci mai multe activări
+primesc aceeași cifră: cele 122 de evenimente țin de doar 69 de dezastre EM-DAT. Cu bootstrap pe dezastre,
+intervalul pentru PC6 este [0,02; 0,50] (pe evenimente, ca în Fig.~\ref{fig:central}: [0,11; 0,45]); cu un
+singur punct pe dezastru, $\rho = 0{,}23$ ($p = 0{,}06$). Semnul se păstrează, dar dovada este la limită. Furtunile (21) și România (5 evenimente, toate
+inundații) sunt prea puține pentru concluzii separate.
+
+\section{Explorator și reproductibilitate}
+Exploratorul este o singură pagină HTML generată de ultimul pas al lanțului, în care un punct este un
+eveniment. Are filtre pe perioadă (ani), pe obiect (tip, țară, căutare după cod sau nume), pe sursă (spațiul
+PCA al imaginii, al vremii, al textului sau al tuturor) și pe grup (două sau trei grupuri k-means, anomalii).
+Capetele axelor spun ce crește în direcția respectivă, iar pe axe se pot pune și mărimi măsurate, în unitățile
+lor. Un clic pe un punct deschide raportul EMS, valorile, abaterile față de medie, hărțile produse de EMS
+(acolo unde există: 256 din 391) și legătura către pagina Copernicus a evenimentului. Grupurile și anomaliile
+din explorator sunt cele din Tabelul~\ref{tab:ari}.
+
+Lanțul are 13 pași numerotați, de la descărcare la explorator. Caietul de lucru rulează dintr-o clonă curată
+în mai puțin de un minut, pe un set public de 2,4~MB, și verifică afirmația centrală din
+Tabelul~\ref{tab:ari}. Valorile EM-DAT nu sunt în setul public (licența nu permite redistribuirea), deci
+coloana „EM-DAT afectați” din Tabelul~\ref{tab:axe} se reface doar cu un export propriu.
+
+\section{Concluzii}
+Pentru analist: tipul unui eveniment se vede abia când raportul și vremea sunt puse împreună; imaginea
+Sentinel spune câte hectare, dar nu câți oameni, iar raportul spune despre oameni, iar despre hectare doar atunci când dă o cifră. Cele două surse nu sunt redundante, dar nici nu se confirmă una pe alta, iar tonul nesigur al
+raportului nu arată când se contrazic. Mai departe: o referință de impact uman la nivel de eveniment, nu de țară,
+și trăsături de imagine normalizate la aria AOI.
+
+\begin{thebibliography}{00}
+\bibitem{crisismmd} F. Alam, F. Ofli și M. Imran, „CrisisMMD: Multimodal Twitter datasets from natural disasters”, \emph{ICWSM}, 2018. \url{https://doi.org/10.1609/icwsm.v12i1.14983}
+\bibitem{sen1floods11} D. Bonafilia, B. Tellman, T. Anderson și E. Issenberg, „Sen1Floods11: A georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1”, \emph{CVPR Workshops}, 2020. \href{https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html}{\nolinkurl{openaccess.thecvf.com}}
+\bibitem{mmflood} F. Montello, E. Arnaudo și C. Rossi, „MMFlood: A multimodal dataset for flood delineation from satellite imagery”, \emph{IEEE Access}, 2022. \url{https://doi.org/10.1109/ACCESS.2022.3205419}
+\bibitem{kurosiwo} N. I. Bountos \emph{et al.}, „Kuro Siwo: 33 billion m$^2$ under the water. A global multi-temporal satellite dataset for rapid flood mapping”, \emph{NeurIPS}, 2024. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/43612b0662cb6a4986edf859fd6ebafe-Abstract-Datasets_and_Benchmarks_Track.html}{\nolinkurl{proceedings.neurips.cc}}
+\bibitem{cabuar} D. Rege Cambrin, L. Colomba și P. Garza, „CaBuAr: California burned areas dataset for delineation”, \emph{IEEE Geosci. Remote Sens. Mag.}, 2023. \url{https://doi.org/10.1109/MGRS.2023.3292467}
+\bibitem{monitrs} S. Revankar, U. Mall, C. P. Phoo, K. Bala și B. Hariharan, „MONITRS: Multimodal observations of natural incidents through remote sensing”, \emph{NeurIPS}, 2025. \href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/bd96a50dfd2314e48787581840a07a1a-Abstract-Datasets_and_Benchmarks_Track.html}{\nolinkurl{proceedings.neurips.cc}}
+\bibitem{worldfloods2} E. Portalés-Julià, G. Mateo-García, C. Purcell și L. Gómez-Chova, „Global flood extent segmentation in optical satellite images”, \emph{Sci. Rep.}, 2023. \url{https://doi.org/10.1038/s41598-023-47595-7}
+\bibitem{ma3m} Z. Ma \emph{et al.}, „A multimodal, multilingual, and multidimensional pipeline for fine-grained crowdsourcing earthquake damage evaluation”, 2025. \url{https://arxiv.org/abs/2506.03360}
+\bibitem{ems} Copernicus Emergency Management Service, „Rapid Mapping activations”. \url{https://mapping.emergency.copernicus.eu}
+\bibitem{emdat} CRED, UCLouvain, „EM-DAT: The international disaster database”. \url{https://www.emdat.be}
+\bibitem{bgem3} J. Chen, S. Xiao, P. Zhang, K. Luo, D. Lian și Z. Liu, „M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation”, \emph{Findings of ACL}, 2024. \url{https://doi.org/10.18653/v1/2024.findings-acl.137}
+\bibitem{dcca} G. Andrew, R. Arora, J. Bilmes și K. Livescu, „Deep canonical correlation analysis”, \emph{ICML}, 2013. \url{https://proceedings.mlr.press/v28/andrew13.html}
+\end{thebibliography}
+
+\end{document}
